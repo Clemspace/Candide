@@ -1,0 +1,1 @@
+{"id": "/data/pretrain_candide/extracted_enc/encyclopedie/ENC_volume17.txt", "n_bytes": 6421898, "n_tokens": 1610159, "n_scored": 1610159, "nll_nats": 3943408.2312, "bits_per_byte": 0.8859, "bits_per_token": 3.53328, "dir": "encyclopedie"}

@@ -1,0 +1,28 @@
+{
+ "settings": {
+  "model": "hf:croissantllm/CroissantLLMBase",
+  "tokenizer": "croissantllm/CroissantLLMBase",
+  "bos_token": true,
+  "max_len": 1024,
+  "stride": 512,
+  "clean_entities": true,
+  "excerpt_chars": null,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "input": [
+   "/data/pretrain_candide/extracted_enc/encyclopedie/ENC_volume17.txt"
+  ],
+  "group_by": null
+ },
+ "groups": {
+  "all": {
+   "documents": 1,
+   "bytes": 6421898,
+   "tokens": 1610159,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 0.8859,
+   "bits_per_token": 3.53328,
+   "bytes_per_token": 3.9884
+  }
+ }
+}

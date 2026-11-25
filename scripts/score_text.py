@@ -143,13 +143,45 @@ class CandideBackend:
         return self.model(ids)      # right-padded batches need no mask in a causal model
 
 
+def load_hf_causal(name: str):
+    """
+    AutoModelForCausalLM.from_pretrained, with two fallbacks for torch < 2.6, where
+    transformers refuses .bin weights (CVE-2025-32434): safetensors if the repo has them,
+    else the .bin state dict read here with torch.load(weights_only=True). The fallback
+    reports missing or unexpected keys rather than ignoring them.
+    """
+    from transformers import AutoConfig, AutoModelForCausalLM
+    try:
+        return AutoModelForCausalLM.from_pretrained(name, use_safetensors=True)
+    except (OSError, EnvironmentError):
+        pass
+    try:
+        return AutoModelForCausalLM.from_pretrained(name)
+    except ValueError as e:
+        if "torch.load" not in str(e):
+            raise
+    import torch
+    from huggingface_hub import hf_hub_download
+    model = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(name))
+    path = Path(name) / "pytorch_model.bin" if Path(name).is_dir() else hf_hub_download(name, "pytorch_model.bin")
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    missing, unexpected = model.load_state_dict(state, strict=False)
+    tied = {k for k in missing if k.endswith("lm_head.weight")}
+    if set(missing) - tied or unexpected:
+        raise RuntimeError(f"{name}: missing {sorted(set(missing) - tied)[:5]}, unexpected {sorted(unexpected)[:5]}")
+    if tied:
+        model.tie_weights()
+    print(f"[score_text] {name}: loaded .bin weights with weights_only=True (torch < 2.6 fallback)")
+    return model
+
+
 class HFBackend:
     """Any causal language model of the Hugging Face hub (or a local directory)."""
 
     def __init__(self, name: str, device: str):
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoTokenizer
         self.tok = AutoTokenizer.from_pretrained(name)
-        self.model = AutoModelForCausalLM.from_pretrained(name).to(device).eval()
+        self.model = load_hf_causal(name).to(device).eval()
         self.bos_id = self.tok.bos_token_id if self.tok.bos_token_id is not None else self.tok.eos_token_id
         cfg = self.model.config
         self.max_len = int(getattr(cfg, "max_position_embeddings", None) or getattr(cfg, "n_positions", None) or 1024)

@@ -1,0 +1,28 @@
+{
+ "settings": {
+  "model": "candide:runs/full/candide-v2g-224m-branch48k/checkpoints/final.pt",
+  "tokenizer": "/data/pretrain_candide/tokenizer_v2g/tokenizer.json",
+  "bos_token": true,
+  "max_len": 1024,
+  "stride": 512,
+  "clean_entities": true,
+  "excerpt_chars": null,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "input": [
+   "/data/pretrain_candide/extracted_enc/encyclopedie/ENC_volume17.txt"
+  ],
+  "group_by": null
+ },
+ "groups": {
+  "all": {
+   "documents": 1,
+   "bytes": 6421898,
+   "tokens": 1514668,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 0.78469,
+   "bits_per_token": 3.32692,
+   "bytes_per_token": 4.2398
+  }
+ }
+}

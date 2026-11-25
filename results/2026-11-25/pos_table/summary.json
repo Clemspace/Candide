@@ -1,0 +1,1086 @@
+{
+ "max_overlap": 0.05,
+ "excluded_passages": 21,
+ "results": {
+  "camembert_published_s1": {
+   "model": "hf:almanach/camembert-base",
+   "pretraining_step": -1,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 1,
+   "dev_final": 0.9590387766247952,
+   "centuries": {
+    "normalised/16": 0.939684978870534,
+    "normalised/17": 0.9566375047546596,
+    "normalised/18": 0.9615798922800718,
+    "normalised/19": 0.9514598540145985,
+    "normalised/20": 0.9572992700729926,
+    "original/16": 0.9039569727237803,
+    "original/17": 0.9376188664891594,
+    "original/18": 0.9583482944344703,
+    "original/19": 0.9514598540145985,
+    "original/20": 0.9569343065693431
+   },
+   "mean": 0.9333080445491366,
+   "clean_centuries": {
+    "normalised/16": 0.9390794223826715,
+    "normalised/17": 0.9537289058247143,
+    "normalised/18": 0.9635193133047211,
+    "normalised/19": 0.9508928571428571,
+    "normalised/20": 0.9572992700729926,
+    "original/16": 0.901173285198556,
+    "original/17": 0.9319542732716385,
+    "original/18": 0.9613733905579399,
+    "original/19": 0.9508928571428571,
+    "original/20": 0.9569343065693431
+   },
+   "clean": 0.9315003163427115,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9485580670303975,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9269858741515318,
+     "words": 5451
+    },
+    "diff": 0.021572192878865692
+   }
+  },
+  "camembert_published_s2": {
+   "model": "hf:almanach/camembert-base",
+   "pretraining_step": -1,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 2,
+   "dev_final": 0.9557618787547788,
+   "centuries": {
+    "normalised/16": 0.939684978870534,
+    "normalised/17": 0.9547356409281096,
+    "normalised/18": 0.9615798922800718,
+    "normalised/19": 0.9492700729927007,
+    "normalised/20": 0.9518248175182482,
+    "original/16": 0.9062620053784095,
+    "original/17": 0.9368581209585394,
+    "original/18": 0.9583482944344703,
+    "original/19": 0.9496350364963504,
+    "original/20": 0.9518248175182482
+   },
+   "mean": 0.9338228069238065,
+   "clean_centuries": {
+    "normalised/16": 0.9372743682310469,
+    "normalised/17": 0.9537289058247143,
+    "normalised/18": 0.9635193133047211,
+    "normalised/19": 0.9496753246753247,
+    "normalised/20": 0.9518248175182482,
+    "original/16": 0.9034296028880866,
+    "original/17": 0.9319542732716385,
+    "original/18": 0.9606580829756796,
+    "original/19": 0.9496753246753247,
+    "original/20": 0.9518248175182482
+   },
+   "clean": 0.9320139863784682,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9485580670303975,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9277196844615667,
+     "words": 5451
+    },
+    "diff": 0.02083838256883075
+   }
+  },
+  "camembert_published_s3": {
+   "model": "hf:almanach/camembert-base",
+   "pretraining_step": -1,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 3,
+   "dev_final": 0.9577644274531222,
+   "centuries": {
+    "normalised/16": 0.9373799462159047,
+    "normalised/17": 0.9551160136934196,
+    "normalised/18": 0.9590664272890485,
+    "normalised/19": 0.9536496350364964,
+    "normalised/20": 0.9547445255474453,
+    "original/16": 0.9024202842873608,
+    "original/17": 0.9338151388360594,
+    "original/18": 0.9561938958707361,
+    "original/19": 0.9536496350364964,
+    "original/20": 0.9551094890510949
+   },
+   "mean": 0.9308097729980521,
+   "clean_centuries": {
+    "normalised/16": 0.9354693140794224,
+    "normalised/17": 0.9526401741970604,
+    "normalised/18": 0.9620886981402003,
+    "normalised/19": 0.953327922077922,
+    "normalised/20": 0.9547445255474453,
+    "original/16": 0.9002707581227437,
+    "original/17": 0.9286880783886772,
+    "original/18": 0.9599427753934192,
+    "original/19": 0.953327922077922,
+    "original/20": 0.9551094890510949
+   },
+   "clean": 0.9296338706349467,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9446609508963367,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9251513483764446,
+     "words": 5451
+    },
+    "diff": 0.01950960251989209
+   }
+  },
+  "camembert_quick_s1": {
+   "model": "hf:almanach/camembert-base",
+   "pretraining_step": -1,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 1,
+   "dev_final": 0.9730566175131986,
+   "centuries": {
+    "normalised/16": 0.9462159047253169,
+    "normalised/17": 0.9653860783567897,
+    "normalised/18": 0.9644524236983842,
+    "normalised/19": 0.9591240875912409,
+    "normalised/20": 0.9616788321167883,
+    "original/16": 0.9189396849788706,
+    "original/17": 0.9482693039178395,
+    "original/18": 0.9608617594254937,
+    "original/19": 0.9591240875912409,
+    "original/20": 0.9616788321167883
+   },
+   "mean": 0.9426902494407345,
+   "clean_centuries": {
+    "normalised/16": 0.9453971119133574,
+    "normalised/17": 0.9618943930321175,
+    "normalised/18": 0.9685264663805436,
+    "normalised/19": 0.9598214285714286,
+    "normalised/20": 0.9616788321167883,
+    "original/16": 0.9183212996389891,
+    "original/17": 0.9428415895481764,
+    "original/18": 0.9656652360515021,
+    "original/19": 0.9602272727272727,
+    "original/20": 0.9616788321167883
+   },
+   "clean": 0.9422760417462226,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9524551831644583,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9387268391120895,
+     "words": 5451
+    },
+    "diff": 0.01372834405236878
+   }
+  },
+  "camembert_quick_s2": {
+   "model": "hf:almanach/camembert-base",
+   "pretraining_step": -1,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 2,
+   "dev_final": 0.9692335699981796,
+   "centuries": {
+    "normalised/16": 0.9466000768344218,
+    "normalised/17": 0.9638645872955497,
+    "normalised/18": 0.9669658886894076,
+    "normalised/19": 0.960948905109489,
+    "normalised/20": 0.9624087591240876,
+    "original/16": 0.9162504802151363,
+    "original/17": 0.9425637124381894,
+    "original/18": 0.9637342908438061,
+    "original/19": 0.9616788321167883,
+    "original/20": 0.962043795620438
+   },
+   "mean": 0.940849494499044,
+   "clean_centuries": {
+    "normalised/16": 0.9453971119133574,
+    "normalised/17": 0.9608056614044638,
+    "normalised/18": 0.9699570815450643,
+    "normalised/19": 0.9618506493506493,
+    "normalised/20": 0.9624087591240876,
+    "original/16": 0.9169675090252708,
+    "original/17": 0.9368535655960806,
+    "original/18": 0.9678111587982833,
+    "original/19": 0.9626623376623377,
+    "original/20": 0.962043795620438
+   },
+   "clean": 0.9405440778065449,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.95128604832424,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9367088607594937,
+     "words": 5451
+    },
+    "diff": 0.014577187564746352
+   }
+  },
+  "camembert_quick_s3": {
+   "model": "hf:almanach/camembert-base",
+   "pretraining_step": -1,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 3,
+   "dev_final": 0.9692335699981796,
+   "centuries": {
+    "normalised/16": 0.9446792162888974,
+    "normalised/17": 0.9608216051730696,
+    "normalised/18": 0.9691202872531418,
+    "normalised/19": 0.9605839416058394,
+    "normalised/20": 0.9616788321167883,
+    "original/16": 0.911256242796773,
+    "original/17": 0.9425637124381894,
+    "original/18": 0.9644524236983842,
+    "original/19": 0.9605839416058394,
+    "original/20": 0.962043795620438
+   },
+   "mean": 0.9394241263111155,
+   "clean_centuries": {
+    "normalised/16": 0.9444945848375451,
+    "normalised/17": 0.9569951007076756,
+    "normalised/18": 0.9728183118741058,
+    "normalised/19": 0.961038961038961,
+    "normalised/20": 0.9616788321167883,
+    "original/16": 0.9106498194945848,
+    "original/17": 0.9368535655960806,
+    "original/18": 0.9699570815450643,
+    "original/19": 0.9614448051948052,
+    "original/20": 0.962043795620438
+   },
+   "clean": 0.9391534888785765,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.95128604832424,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9346908824068978,
+     "words": 5451
+    },
+    "diff": 0.016595165917342225
+   }
+  },
+  "dalembert_published_s1": {
+   "model": "hf:pjox/dalembert",
+   "pretraining_step": -1,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 1,
+   "dev_final": 0.9816129619515748,
+   "centuries": {
+    "normalised/16": 0.9450633883980023,
+    "normalised/17": 0.9729935336629897,
+    "normalised/18": 0.9676840215439856,
+    "normalised/19": 0.9565693430656934,
+    "normalised/20": 0.9558394160583942,
+    "original/16": 0.9350749135612755,
+    "original/17": 0.9699505515405097,
+    "original/18": 0.9669658886894076,
+    "original/19": 0.9558394160583942,
+    "original/20": 0.9551094890510949
+   },
+   "mean": 0.957330451263731,
+   "clean_centuries": {
+    "normalised/16": 0.9431407942238267,
+    "normalised/17": 0.9727817093086554,
+    "normalised/18": 0.9699570815450643,
+    "normalised/19": 0.955762987012987,
+    "normalised/20": 0.9558394160583942,
+    "original/16": 0.9332129963898917,
+    "original/17": 0.9695155144256941,
+    "original/18": 0.969241773962804,
+    "original/19": 0.9549512987012987,
+    "original/20": 0.9551094890510949
+   },
+   "clean": 0.9573234282594633,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9637568199532346,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9546872133553477,
+     "words": 5451
+    },
+    "diff": 0.009069606597886914
+   }
+  },
+  "dalembert_published_s2": {
+   "model": "hf:pjox/dalembert",
+   "pretraining_step": -1,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 2,
+   "dev_final": 0.982341161478245,
+   "centuries": {
+    "normalised/16": 0.9496734537072609,
+    "normalised/17": 0.9722327881323697,
+    "normalised/18": 0.9687612208258528,
+    "normalised/19": 0.9558394160583942,
+    "normalised/20": 0.958029197080292,
+    "original/16": 0.9389166346523242,
+    "original/17": 0.9699505515405097,
+    "original/18": 0.9673249551166966,
+    "original/19": 0.9569343065693431,
+    "original/20": 0.958029197080292
+   },
+   "mean": 0.9587307137698434,
+   "clean_centuries": {
+    "normalised/16": 0.947202166064982,
+    "normalised/17": 0.9706042460533478,
+    "normalised/18": 0.974964234620887,
+    "normalised/19": 0.9553571428571429,
+    "normalised/20": 0.958029197080292,
+    "original/16": 0.9363718411552346,
+    "original/17": 0.9678824169842134,
+    "original/18": 0.9742489270386266,
+    "original/19": 0.9565746753246753,
+    "original/20": 0.958029197080292
+   },
+   "clean": 0.959501061726025,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9637568199532346,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9567051917079435,
+     "words": 5451
+    },
+    "diff": 0.007051628245291042
+   }
+  },
+  "dalembert_published_s3": {
+   "model": "hf:pjox/dalembert",
+   "pretraining_step": -1,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 3,
+   "dev_final": 0.9814309120699072,
+   "centuries": {
+    "normalised/16": 0.9477525931617364,
+    "normalised/17": 0.9741346519589198,
+    "normalised/18": 0.9687612208258528,
+    "normalised/19": 0.9569343065693431,
+    "normalised/20": 0.9572992700729926,
+    "original/16": 0.9377641183250096,
+    "original/17": 0.9684290604792697,
+    "original/18": 0.9673249551166966,
+    "original/19": 0.9565693430656934,
+    "original/20": 0.958029197080292
+   },
+   "mean": 0.9578393779736586,
+   "clean_centuries": {
+    "normalised/16": 0.9462996389891697,
+    "normalised/17": 0.9722373434948285,
+    "normalised/18": 0.9742489270386266,
+    "normalised/19": 0.9561688311688312,
+    "normalised/20": 0.9572992700729926,
+    "original/16": 0.9354693140794224,
+    "original/17": 0.9667936853565596,
+    "original/18": 0.9721030042918455,
+    "original/19": 0.955762987012987,
+    "original/20": 0.958029197080292
+   },
+   "clean": 0.9581220012426092,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9637568199532346,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9554210236653825,
+     "words": 5451
+    },
+    "diff": 0.008335796287852082
+   }
+  },
+  "dalembert_quick_s1": {
+   "model": "hf:pjox/dalembert",
+   "pretraining_step": -1,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 1,
+   "dev_final": 0.9867103586382668,
+   "centuries": {
+    "normalised/16": 0.9466000768344218,
+    "normalised/17": 0.9710916698364397,
+    "normalised/18": 0.9662477558348295,
+    "normalised/19": 0.9554744525547445,
+    "normalised/20": 0.9598540145985401,
+    "original/16": 0.936611601997695,
+    "original/17": 0.9688094332445797,
+    "original/18": 0.9637342908438061,
+    "original/19": 0.9558394160583942,
+    "original/20": 0.9602189781021898
+   },
+   "mean": 0.9563851086953603,
+   "clean_centuries": {
+    "normalised/16": 0.944043321299639,
+    "normalised/17": 0.9700598802395209,
+    "normalised/18": 0.9670958512160229,
+    "normalised/19": 0.9553571428571429,
+    "normalised/20": 0.9598540145985401,
+    "original/16": 0.9341155234657039,
+    "original/17": 0.9678824169842134,
+    "original/18": 0.9649499284692418,
+    "original/19": 0.955762987012987,
+    "original/20": 0.9602189781021898
+   },
+   "clean": 0.9556492896397196,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9633671083398285,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9534030453127866,
+     "words": 5451
+    },
+    "diff": 0.009964063027041892
+   }
+  },
+  "dalembert_quick_s2": {
+   "model": "hf:pjox/dalembert",
+   "pretraining_step": -1,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 2,
+   "dev_final": 0.9843437101765884,
+   "centuries": {
+    "normalised/16": 0.9496734537072609,
+    "normalised/17": 0.9714720426017497,
+    "normalised/18": 0.9655296229802514,
+    "normalised/19": 0.9587591240875912,
+    "normalised/20": 0.958029197080292,
+    "original/16": 0.9408374951978487,
+    "original/17": 0.9695701787751997,
+    "original/18": 0.9651705565529622,
+    "original/19": 0.9569343065693431,
+    "original/20": 0.9583941605839416
+   },
+   "mean": 0.9585260768420035,
+   "clean_centuries": {
+    "normalised/16": 0.9467509025270758,
+    "normalised/17": 0.9711486118671747,
+    "normalised/18": 0.9678111587982833,
+    "normalised/19": 0.9590097402597403,
+    "normalised/20": 0.958029197080292,
+    "original/16": 0.9386281588447654,
+    "original/17": 0.9678824169842134,
+    "original/18": 0.9663805436337625,
+    "original/19": 0.9569805194805194,
+    "original/20": 0.9583941605839416
+   },
+   "clean": 0.957630373154247,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.965315666406859,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9556044762428912,
+     "words": 5451
+    },
+    "diff": 0.009711190163967709
+   }
+  },
+  "dalembert_quick_s3": {
+   "model": "hf:pjox/dalembert",
+   "pretraining_step": -1,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 3,
+   "dev_final": 0.9852539595849262,
+   "centuries": {
+    "normalised/16": 0.9500576258163658,
+    "normalised/17": 0.9722327881323697,
+    "normalised/18": 0.9680430879712747,
+    "normalised/19": 0.9551094890510949,
+    "normalised/20": 0.9569343065693431,
+    "original/16": 0.9393008067614291,
+    "original/17": 0.9688094332445797,
+    "original/18": 0.9658886894075404,
+    "original/19": 0.9558394160583942,
+    "original/20": 0.9569343065693431
+   },
+   "mean": 0.9579996431378497,
+   "clean_centuries": {
+    "normalised/16": 0.9485559566787004,
+    "normalised/17": 0.9722373434948285,
+    "normalised/18": 0.9728183118741058,
+    "normalised/19": 0.9545454545454546,
+    "normalised/20": 0.9569343065693431,
+    "original/16": 0.9368231046931408,
+    "original/17": 0.9678824169842134,
+    "original/18": 0.9713876967095851,
+    "original/19": 0.9549512987012987,
+    "original/20": 0.9569343065693431
+   },
+   "clean": 0.9586977394623131,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9625876851130164,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9561548339754173,
+     "words": 5451
+    },
+    "diff": 0.0064328511375990605
+   }
+  },
+  "final_published_s1": {
+   "model": "candide:runs/enc/candide-encoder-v2g-qk/checkpoints/final.pt",
+   "pretraining_step": 52000,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 1,
+   "dev_final": 0.9697797196431822,
+   "centuries": {
+    "normalised/16": 0.9404533230887437,
+    "normalised/17": 0.9604412324077596,
+    "normalised/18": 0.9669658886894076,
+    "normalised/19": 0.9452554744525548,
+    "normalised/20": 0.9492700729927007,
+    "original/16": 0.9250864387245485,
+    "original/17": 0.9577786230505896,
+    "original/18": 0.9637342908438061,
+    "original/19": 0.9474452554744526,
+    "original/20": 0.9492700729927007
+   },
+   "mean": 0.9488664508729814,
+   "clean_centuries": {
+    "normalised/16": 0.9377256317689531,
+    "normalised/17": 0.9580838323353293,
+    "normalised/18": 0.9721030042918455,
+    "normalised/19": 0.9439935064935064,
+    "normalised/20": 0.9492700729927007,
+    "original/16": 0.9219314079422383,
+    "original/17": 0.9542732716385411,
+    "original/18": 0.9685264663805436,
+    "original/19": 0.9464285714285714,
+    "original/20": 0.9492700729927007
+   },
+   "clean": 0.9482437153204409,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9586905689789555,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.944780774169877,
+     "words": 5451
+    },
+    "diff": 0.013909794809078502
+   }
+  },
+  "final_published_s2": {
+   "model": "candide:runs/enc/candide-encoder-v2g-qk/checkpoints/final.pt",
+   "pretraining_step": 52000,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 2,
+   "dev_final": 0.9706899690515202,
+   "centuries": {
+    "normalised/16": 0.9404533230887437,
+    "normalised/17": 0.9577786230505896,
+    "normalised/18": 0.9662477558348295,
+    "normalised/19": 0.9496350364963504,
+    "normalised/20": 0.9416058394160584,
+    "original/16": 0.9227814060699193,
+    "original/17": 0.9566375047546596,
+    "original/18": 0.9662477558348295,
+    "original/19": 0.9481751824817518,
+    "original/20": 0.9434306569343066
+   },
+   "mean": 0.9485555555531361,
+   "clean_centuries": {
+    "normalised/16": 0.9390794223826715,
+    "normalised/17": 0.9559063690800218,
+    "normalised/18": 0.9678111587982833,
+    "normalised/19": 0.9496753246753247,
+    "normalised/20": 0.9416058394160584,
+    "original/16": 0.9196750902527075,
+    "original/17": 0.9520958083832335,
+    "original/18": 0.9699570815450643,
+    "original/19": 0.9484577922077922,
+    "original/20": 0.9434306569343066
+   },
+   "clean": 0.9472426600603351,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.960639127045986,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9434966061273161,
+     "words": 5451
+    },
+    "diff": 0.017142520918669857
+   }
+  },
+  "final_published_s3": {
+   "model": "candide:runs/enc/candide-encoder-v2g-qk/checkpoints/final.pt",
+   "pretraining_step": 52000,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 3,
+   "dev_final": 0.970325869288185,
+   "centuries": {
+    "normalised/16": 0.939684978870534,
+    "normalised/17": 0.9570178775199696,
+    "normalised/18": 0.9669658886894076,
+    "normalised/19": 0.945985401459854,
+    "normalised/20": 0.9503649635036496,
+    "original/16": 0.9254706108336535,
+    "original/17": 0.9543552681627996,
+    "original/18": 0.963375224416517,
+    "original/19": 0.9481751824817518,
+    "original/20": 0.948905109489051
+   },
+   "mean": 0.9477337011376568,
+   "clean_centuries": {
+    "normalised/16": 0.9372743682310469,
+    "normalised/17": 0.9559063690800218,
+    "normalised/18": 0.9685264663805436,
+    "normalised/19": 0.9448051948051948,
+    "normalised/20": 0.9503649635036496,
+    "original/16": 0.924187725631769,
+    "original/17": 0.9520958083832335,
+    "original/18": 0.9656652360515021,
+    "original/19": 0.9472402597402597,
+    "original/20": 0.948905109489051
+   },
+   "clean": 0.9473162566888349,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9563522992985191,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.944230416437351,
+     "words": 5451
+    },
+    "diff": 0.01212188286116811
+   }
+  },
+  "final_quick_s1": {
+   "model": "candide:runs/enc/candide-encoder-v2g-qk/checkpoints/final.pt",
+   "pretraining_step": 52000,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 1,
+   "dev_final": 0.9748771163298744,
+   "centuries": {
+    "normalised/16": 0.9450633883980023,
+    "normalised/17": 0.9653860783567897,
+    "normalised/18": 0.9698384201077199,
+    "normalised/19": 0.9510948905109489,
+    "normalised/20": 0.9562043795620438,
+    "original/16": 0.9312331924702266,
+    "original/17": 0.9615823507036896,
+    "original/18": 0.9684021543985637,
+    "original/19": 0.9525547445255474,
+    "original/20": 0.9551094890510949
+   },
+   "mean": 0.9537392325241599,
+   "clean_centuries": {
+    "normalised/16": 0.9431407942238267,
+    "normalised/17": 0.9646162221012521,
+    "normalised/18": 0.9721030042918455,
+    "normalised/19": 0.9508928571428571,
+    "normalised/20": 0.9562043795620438,
+    "original/16": 0.9300541516245487,
+    "original/17": 0.95971692977681,
+    "original/18": 0.9728183118741058,
+    "original/19": 0.9521103896103896,
+    "original/20": 0.9551094890510949
+   },
+   "clean": 0.9541964644251548,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.960639127045986,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9510181618051734,
+     "words": 5451
+    },
+    "diff": 0.009620965240812573
+   }
+  },
+  "final_quick_s2": {
+   "model": "candide:runs/enc/candide-encoder-v2g-qk/checkpoints/final.pt",
+   "pretraining_step": 52000,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 2,
+   "dev_final": 0.9756053158565446,
+   "centuries": {
+    "normalised/16": 0.9423741836342682,
+    "normalised/17": 0.9623430962343096,
+    "normalised/18": 0.9666068222621185,
+    "normalised/19": 0.9518248175182482,
+    "normalised/20": 0.9467153284671533,
+    "original/16": 0.9293123319247023,
+    "original/17": 0.9604412324077596,
+    "original/18": 0.9655296229802514,
+    "original/19": 0.9510948905109489,
+    "original/20": 0.9467153284671533
+   },
+   "mean": 0.9517610624375711,
+   "clean_centuries": {
+    "normalised/16": 0.9404332129963899,
+    "normalised/17": 0.9618943930321175,
+    "normalised/18": 0.969241773962804,
+    "normalised/19": 0.9512987012987013,
+    "normalised/20": 0.9467153284671533,
+    "original/16": 0.9268953068592057,
+    "original/17": 0.9575394665215025,
+    "original/18": 0.969241773962804,
+    "original/19": 0.9508928571428571,
+    "original/20": 0.9467153284671533
+   },
+   "clean": 0.9512255157811706,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.960639127045986,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.948082920565034,
+     "words": 5451
+    },
+    "diff": 0.012556206480952015
+   }
+  },
+  "final_quick_s3": {
+   "model": "candide:runs/enc/candide-encoder-v2g-qk/checkpoints/final.pt",
+   "pretraining_step": 52000,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 3,
+   "dev_final": 0.9765155652648826,
+   "centuries": {
+    "normalised/16": 0.9442950441797926,
+    "normalised/17": 0.9646253328261697,
+    "normalised/18": 0.9687612208258528,
+    "normalised/19": 0.9518248175182482,
+    "normalised/20": 0.9536496350364964,
+    "original/16": 0.9281598155973876,
+    "original/17": 0.9615823507036896,
+    "original/18": 0.9673249551166966,
+    "original/19": 0.9532846715328467,
+    "original/20": 0.9547445255474453
+   },
+   "mean": 0.952355707139258,
+   "clean_centuries": {
+    "normalised/16": 0.9422382671480144,
+    "normalised/17": 0.9635274904735982,
+    "normalised/18": 0.9685264663805436,
+    "normalised/19": 0.9512987012987013,
+    "normalised/20": 0.9536496350364964,
+    "original/16": 0.9273465703971119,
+    "original/17": 0.95971692977681,
+    "original/18": 0.9678111587982833,
+    "original/19": 0.9525162337662337,
+    "original/20": 0.9547445255474453
+   },
+   "clean": 0.9516248863240685,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9614185502727981,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.9486332782975601,
+     "words": 5451
+    },
+    "diff": 0.012785271975238044
+   }
+  },
+  "untrained_published_s1": {
+   "model": "candide:runs/enc/untrained_v2g_qk.pt",
+   "pretraining_step": 0,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 1,
+   "dev_final": 0.9036956125978518,
+   "centuries": {
+    "normalised/16": 0.8547829427583558,
+    "normalised/17": 0.8900722708254089,
+    "normalised/18": 0.8951526032315978,
+    "normalised/19": 0.8602189781021898,
+    "normalised/20": 0.8598540145985402,
+    "original/16": 0.803303880138302,
+    "original/17": 0.8410041841004184,
+    "original/18": 0.8861759425493716,
+    "original/19": 0.8631386861313869,
+    "original/20": 0.858029197080292
+   },
+   "mean": 0.8434946689293641,
+   "clean_centuries": {
+    "normalised/16": 0.855595667870036,
+    "normalised/17": 0.8862275449101796,
+    "normalised/18": 0.8969957081545065,
+    "normalised/19": 0.8563311688311688,
+    "normalised/20": 0.8598540145985402,
+    "original/16": 0.8037003610108303,
+    "original/17": 0.8317909635274905,
+    "original/18": 0.8884120171673819,
+    "original/19": 0.859172077922078,
+    "original/20": 0.858029197080292
+   },
+   "clean": 0.8413011139019009,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.8647700701480904,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.8348926802421573,
+     "words": 5451
+    },
+    "diff": 0.029877389905933027
+   }
+  },
+  "untrained_published_s2": {
+   "model": "candide:runs/enc/untrained_v2g_qk.pt",
+   "pretraining_step": 0,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 2,
+   "dev_final": 0.9038776624795194,
+   "centuries": {
+    "normalised/16": 0.8582404917402997,
+    "normalised/17": 0.8870292887029289,
+    "normalised/18": 0.8926391382405745,
+    "normalised/19": 0.8667883211678832,
+    "normalised/20": 0.8598540145985402,
+    "original/16": 0.8044563964656166,
+    "original/17": 0.8387219475085584,
+    "original/18": 0.8854578096947935,
+    "original/19": 0.8653284671532847,
+    "original/20": 0.8583941605839416
+   },
+   "mean": 0.8428787178896563,
+   "clean_centuries": {
+    "normalised/16": 0.8614620938628159,
+    "normalised/17": 0.8873162765378334,
+    "normalised/18": 0.9005722460658083,
+    "normalised/19": 0.8648538961038961,
+    "normalised/20": 0.8598540145985402,
+    "original/16": 0.8118231046931408,
+    "original/17": 0.8301578660860098,
+    "original/18": 0.8934191702432046,
+    "original/19": 0.8632305194805194,
+    "original/20": 0.8583941605839416
+   },
+   "clean": 0.8451333803407851,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.8542478565861262,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.8389286369473491,
+     "words": 5451
+    },
+    "diff": 0.015319219638777137
+   }
+  },
+  "untrained_published_s3": {
+   "model": "candide:runs/enc/untrained_v2g_qk.pt",
+   "pretraining_step": 0,
+   "lr": 5e-06,
+   "epochs": 10,
+   "seed": 3,
+   "dev_final": 0.906608410704533,
+   "centuries": {
+    "normalised/16": 0.8520937379946216,
+    "normalised/17": 0.8889311525294789,
+    "normalised/18": 0.8976660682226212,
+    "normalised/19": 0.871897810218978,
+    "normalised/20": 0.8613138686131386,
+    "original/16": 0.8059930849020361,
+    "original/17": 0.8379612019779383,
+    "original/18": 0.8947935368043088,
+    "original/19": 0.8711678832116788,
+    "original/20": 0.8638686131386861
+   },
+   "mean": 0.8462492745614277,
+   "clean_centuries": {
+    "normalised/16": 0.8574007220216606,
+    "normalised/17": 0.8824169842133914,
+    "normalised/18": 0.9062947067238912,
+    "normalised/19": 0.8689123376623377,
+    "normalised/20": 0.8613138686131386,
+    "original/16": 0.8122743682310469,
+    "original/17": 0.8274360370168753,
+    "original/18": 0.9041487839771102,
+    "original/19": 0.8681006493506493,
+    "original/20": 0.8638686131386861
+   },
+   "clean": 0.8479530630750108,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.8608729540140296,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.840946615299945,
+     "words": 5451
+    },
+    "diff": 0.019926338714084668
+   }
+  },
+  "untrained_quick_s1": {
+   "model": "candide:runs/enc/untrained_v2g_qk.pt",
+   "pretraining_step": 0,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 1,
+   "dev_final": 0.9353722920080102,
+   "centuries": {
+    "normalised/16": 0.8997310795236266,
+    "normalised/17": 0.9235450741726893,
+    "normalised/18": 0.9281867145421903,
+    "normalised/19": 0.9054744525547446,
+    "normalised/20": 0.8963503649635036,
+    "original/16": 0.8528620822128313,
+    "original/17": 0.8801825789273487,
+    "original/18": 0.9217235188509875,
+    "original/19": 0.9054744525547446,
+    "original/20": 0.8981751824817519
+   },
+   "mean": 0.8849227266637225,
+   "clean_centuries": {
+    "normalised/16": 0.8998194945848376,
+    "normalised/17": 0.9172563962983125,
+    "normalised/18": 0.9349070100143062,
+    "normalised/19": 0.9021915584415584,
+    "normalised/20": 0.8963503649635036,
+    "original/16": 0.855595667870036,
+    "original/17": 0.8709853021230267,
+    "original/18": 0.9241773962804005,
+    "original/19": 0.9017857142857143,
+    "original/20": 0.8981751824817519
+   },
+   "clean": 0.8835861220911544,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9014029618082618,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.8783709411117226,
+     "words": 5451
+    },
+    "diff": 0.0230320206965392
+   }
+  },
+  "untrained_quick_s2": {
+   "model": "candide:runs/enc/untrained_v2g_qk.pt",
+   "pretraining_step": 0,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 2,
+   "dev_final": 0.9348261423630074,
+   "centuries": {
+    "normalised/16": 0.8970418747598924,
+    "normalised/17": 0.9227843286420693,
+    "normalised/18": 0.9296229802513465,
+    "normalised/19": 0.8996350364963503,
+    "normalised/20": 0.9003649635036496,
+    "original/16": 0.844410295812524,
+    "original/17": 0.8756181057436287,
+    "original/18": 0.9238779174147217,
+    "original/19": 0.8996350364963503,
+    "original/20": 0.8996350364963503
+   },
+   "mean": 0.8813021063236248,
+   "clean_centuries": {
+    "normalised/16": 0.9007220216606499,
+    "normalised/17": 0.9188894937397931,
+    "normalised/18": 0.9341917024320457,
+    "normalised/19": 0.8969155844155844,
+    "normalised/20": 0.9003649635036496,
+    "original/16": 0.8501805054151624,
+    "original/17": 0.8622754491017964,
+    "original/18": 0.927038626609442,
+    "original/19": 0.8969155844155844,
+    "original/20": 0.8996350364963503
+   },
+   "clean": 0.8798315270421336,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.8998441153546376,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.8739680792515134,
+     "words": 5451
+    },
+    "diff": 0.025876036103124167
+   }
+  },
+  "untrained_quick_s3": {
+   "model": "candide:runs/enc/untrained_v2g_qk.pt",
+   "pretraining_step": 0,
+   "lr": 3e-05,
+   "epochs": 3,
+   "seed": 3,
+   "dev_final": 0.9379209903513562,
+   "centuries": {
+    "normalised/16": 0.8966577026507876,
+    "normalised/17": 0.9284899201217193,
+    "normalised/18": 0.926391382405745,
+    "normalised/19": 0.9025547445255474,
+    "normalised/20": 0.8992700729927007,
+    "original/16": 0.8555512869765655,
+    "original/17": 0.8779003423354887,
+    "original/18": 0.9217235188509875,
+    "original/19": 0.9054744525547446,
+    "original/20": 0.8959854014598541
+   },
+   "mean": 0.8850583827210139,
+   "clean_centuries": {
+    "normalised/16": 0.8971119133574007,
+    "normalised/17": 0.9254218835057159,
+    "normalised/18": 0.9341917024320457,
+    "normalised/19": 0.8993506493506493,
+    "normalised/20": 0.8992700729927007,
+    "original/16": 0.8614620938628159,
+    "original/17": 0.8649972781709309,
+    "original/18": 0.9256080114449213,
+    "original/19": 0.9021915584415584,
+    "original/20": 0.8959854014598541
+   },
+   "clean": 0.8840224611595561,
+   "read_minus_clean": {
+    "read": {
+     "acc": 0.9002338269680437,
+     "words": 2566
+    },
+    "clean": {
+     "acc": 0.8791047514217575,
+     "words": 5451
+    },
+    "diff": 0.02112907554628618
+   }
+  }
+ }
+}

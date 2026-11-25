@@ -1,0 +1,121 @@
+{
+ "settings": {
+  "model": "candide:runs/full/candide-v2g-224m-branch48k/checkpoints/final.pt",
+  "tokenizer": "/data/pretrain_candide/tokenizer_v2g/tokenizer.json",
+  "bos_token": true,
+  "max_len": 1024,
+  "stride": 512,
+  "clean_entities": true,
+  "excerpt_chars": null,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "input": "/data/pretrain_candide/testsets/val_v2g.jsonl",
+  "group_by": "subcorpus"
+ },
+ "groups": {
+  "all": {
+   "documents": 515,
+   "bytes": 56896775,
+   "tokens": 14887232,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 1.17056,
+   "bits_per_token": 4.4737,
+   "bytes_per_token": 3.8219,
+   "ci95": [
+    1.0506,
+    1.31639
+   ]
+  },
+  "modern_canon": {
+   "documents": 13,
+   "bytes": 1872837,
+   "tokens": 424376,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 0.85176,
+   "bits_per_token": 3.75897,
+   "bytes_per_token": 4.4132,
+   "ci95": [
+    0.81031,
+    1.14586
+   ]
+  },
+  "modern_press": {
+   "documents": 163,
+   "bytes": 16046898,
+   "tokens": 3927173,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 0.95423,
+   "bits_per_token": 3.89909,
+   "bytes_per_token": 4.0861,
+   "ci95": [
+    0.92258,
+    0.99751
+   ]
+  },
+  "modern_dicos": {
+   "documents": 3,
+   "bytes": 1385468,
+   "tokens": 312776,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 0.76754,
+   "bits_per_token": 3.39986,
+   "bytes_per_token": 4.4296,
+   "ci95": [
+    0.7435,
+    0.7708
+   ]
+  },
+  "modern_pamphlets": {
+   "documents": 129,
+   "bytes": 3094250,
+   "tokens": 730272,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 1.11516,
+   "bits_per_token": 4.72508,
+   "bytes_per_token": 4.2371,
+   "ci95": [
+    1.05833,
+    1.18093
+   ]
+  },
+  "modern_lettres": {
+   "documents": 70,
+   "bytes": 263599,
+   "tokens": 61164,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 0.95774,
+   "bits_per_token": 4.12758,
+   "bytes_per_token": 4.3097,
+   "ci95": [
+    0.9281,
+    0.99154
+   ]
+  },
+  "modern_archive": {
+   "documents": 16,
+   "bytes": 2382711,
+   "tokens": 636772,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 1.34262,
+   "bits_per_token": 5.02388,
+   "bytes_per_token": 3.7419,
+   "ci95": [
+    0.92491,
+    1.5828
+   ]
+  },
+  "modern_merged": {
+   "documents": 121,
+   "bytes": 31851012,
+   "tokens": 8794699,
+   "tokens_not_scored": 0,
+   "bits_per_byte": 1.3101,
+   "bits_per_token": 4.74466,
+   "bytes_per_token": 3.6216,
+   "ci95": [
+    1.13272,
+    1.5285
+   ]
+  }
+ }
+}
