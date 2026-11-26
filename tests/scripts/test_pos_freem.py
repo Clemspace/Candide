@@ -185,3 +185,16 @@ def test_summary_aggregates_seeds(tmp_path):
     assert a["seeds"] == 2 and a["clean"]["mean"] == pytest.approx(0.94)
     assert a["clean"]["sd"] == pytest.approx(0.01 * 2 ** 0.5)
     assert a["clean_centuries"]["18"]["mean"] == pytest.approx(0.97)
+
+
+tf = _load("tokenizer_fragmentation")
+
+
+def test_fragmentation_counts_pieces_by_century(tmp_path):
+    d = tmp_path / "Data_outOfDomain_original" / "varia_original" / "16_orig"
+    d.mkdir(parents=True)
+    (d / "a_orig.tsv").write_text("token\tPOS\nung\tX\nfaict\tX\n.\tX\n", encoding="utf-8")
+    r = tf.measure(tmp_path, {"toy": lambda words: [len(w) for w in words]})
+    s = r["toy"]["original/16"]
+    assert s["words"] == 3 and s["pieces_per_word"] == pytest.approx((3 + 5 + 1) / 3)
+    assert s["share_3plus"] == pytest.approx(2 / 3)

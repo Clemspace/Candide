@@ -295,6 +295,9 @@ class Example:
     labels: List[int]
     group: str = ""
     file: str = ""
+    words: List[str] = field(default_factory=list)
+    tags: List[str] = field(default_factory=list)
+    n_pieces: List[int] = field(default_factory=list)
 
 
 def make_examples(sents: Sequence[Sentence], backbone, tagset: TagSet, group: str = "",
@@ -304,7 +307,8 @@ def make_examples(sents: Sequence[Sentence], backbone, tagset: TagSet, group: st
         for words, tags in split_to_fit(s.words, s.tags, lambda ws: len(backbone.encode(ws)[0]),
                                         backbone.max_len):
             ids, widx = backbone.encode(words)
-            out.append(Example(ids, widx, tagset.ids(tags), group, file))
+            out.append(Example(ids, widx, tagset.ids(tags), group, file, list(words), list(tags),
+                               [sum(1 for j in widx if j == w) for w in range(len(words))]))
     return out
 
 
@@ -355,7 +359,7 @@ def batches(examples, size, shuffle, rng):
         yield [examples[j] for j in order[i:i + size]]
 
 
-def evaluate(backbone, head, examples, args, device, autocast):
+def evaluate(backbone, head, examples, args, device, autocast, dump=None, tagnames=None):
     import torch
     backbone.model.eval()
     per_group, per_file = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
@@ -365,6 +369,11 @@ def evaluate(backbone, head, examples, args, device, autocast):
             words = pool_words(backbone.hidden(ids, attn), widx, labels.shape[1], args.pooling)
             pred = head(words).argmax(-1)
             correct = ((pred == labels) & wmask).sum(1).tolist()
+            if dump is not None:
+                for b, e in enumerate(batch):
+                    for w in range(len(e.labels)):
+                        dump.append({"file": e.file, "word": e.words[w], "gold": e.tags[w],
+                                     "pred": tagnames[int(pred[b, w])], "pieces": e.n_pieces[w]})
             for e, c in zip(batch, correct):
                 for d, k in ((per_group, e.group), (per_file, e.file)):
                     d[k][0] += int(c)
@@ -387,8 +396,9 @@ def run(args) -> dict:
     def autocast():
         return torch.autocast("cuda", dtype=torch.bfloat16) if bf16 else torch.autocast("cpu", enabled=False)
 
-    train_s, train_info = read_tsv(args.train, args.max_words)
-    dev_s, dev_info = read_tsv(args.dev, args.max_words)
+    split = not args.no_punct_split
+    train_s, train_info = read_tsv(args.train, args.max_words, split)
+    dev_s, dev_info = read_tsv(args.dev, args.max_words, split)
     if args.max_train_sentences:
         train_s = random.Random(args.seed).sample(train_s, min(args.max_train_sentences, len(train_s)))
     tagset = TagSet(train_s)
@@ -404,7 +414,7 @@ def run(args) -> dict:
     for group, files in test_groups(args.test_root).items():
         n_words, unseen = 0, 0
         for f in files:
-            s, info = read_tsv(f, args.max_words)
+            s, info = read_tsv(f, args.max_words, split)
             n_words += info["words"]
             unseen += sum(t not in tagset.index for x in s for t in x.tags)
             test_ex += make_examples(s, backbone, tagset, group, str(f.relative_to(args.test_root)))
@@ -443,7 +453,12 @@ def run(args) -> dict:
         history.append({"epoch": epoch, "train_loss": running / max(1, n), "dev_acc": c / t})
         print(f"epoch {epoch}: train loss {running / max(1, n):.4f} | dev acc {c / t:.4f}", flush=True)
 
-    group_acc, file_acc = evaluate(backbone, head, test_ex, args, device, autocast)
+    dump = [] if args.dump_predictions else None
+    group_acc, file_acc = evaluate(backbone, head, test_ex, args, device, autocast, dump, tagset.tags)
+    if dump is not None:
+        with open(Path(args.out).with_suffix(".preds.jsonl"), "w", encoding="utf-8") as f:
+            for row in dump:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
     clean = {}
     if args.overlap:
         excluded = contaminated(json.loads(Path(args.overlap).read_text()), args.max_overlap)
@@ -455,7 +470,7 @@ def run(args) -> dict:
         "pretraining_step": backbone.step,
         "protocol": {k: getattr(args, k) for k in (
             "lr", "head_lr", "epochs", "batch_size", "warmup_frac", "weight_decay", "dropout",
-            "pooling", "max_words", "max_train_sentences", "seed")},
+            "pooling", "max_words", "no_punct_split", "max_train_sentences", "seed")},
         "data": {"train": str(args.train), "dev": str(args.dev), "test_root": str(args.test_root),
                  "train_sentences": len(train_s), "train_words": sum(len(s.words) for s in train_s),
                  "dev_words": dev_info["words"], "skipped_lines": train_info["skipped_lines"],
@@ -492,6 +507,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dropout", type=float, default=0.1)
     p.add_argument("--pooling", choices=["mean", "first"], default="mean")
     p.add_argument("--max-words", type=int, default=64, help="longest sentence chunk, in words")
+    p.add_argument("--no-punct-split", action="store_true",
+                   help="chunk only at blank lines and --max-words, not after sentence-final punctuation "
+                        "(longer context per example)")
+    p.add_argument("--dump-predictions", action="store_true",
+                   help="write every test word with gold tag, predicted tag and subword count to <out>.preds.jsonl")
     p.add_argument("--max-train-sentences", type=int, default=None, help="subsample (quick protocol)")
     p.add_argument("--overlap", default=None, help="overlap_freem.py JSON: also score without read passages")
     p.add_argument("--max-overlap", type=float, default=0.05, help="share above which a passage is excluded")

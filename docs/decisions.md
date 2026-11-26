@@ -505,6 +505,30 @@ others.
   132,000 labelled words does most of the work, which bounds what this task can say about
   pretraining.
 
+### 7.6 Why the encoder trails D'AlemBERT — 2026-11-26
+Question (Clément, 12:03): with more data and a newer architecture, why only level with D'AlemBERT
+or behind; was something missed or broken? Checks, each with a prediction written before it ran.
+- **Tokenizer fragmentation** (`scripts/tokenizer_fragmentation.py`,
+  `results/2026-11-26/tokenizer_fragmentation.json`), subword pieces per test word, 16th/17th/18th c.:
+  Candide 1.22 / 1.14 / 1.11, D'AlemBERT 1.20 / 1.15 / 1.15, CamemBERT 1.52 / 1.41 / 1.34. Prediction
+  (Claude): Candide fragments 16th-17th c. forms more. Wrong: the two period tokenizers are equal.
+- **Context length** (`--no-punct-split`, `results/2026-11-26/pos_probe/*_long.json`): longer chunks
+  cost both models the same (-1.06 Candide, -1.10 D'AlemBERT), confounded with fewer optimisation steps.
+  Prediction (Claude): Candide, trained on long documents, gains from longer context. Wrong.
+- **Error analysis** (`--dump-predictions`, `scripts/pos_errors.py`, quick protocol, seed 1, clean
+  subset): words only Candide gets wrong are 36% absent from the fine-tuning text, against 12.8% of
+  all test words; they are mostly 16th-17th c. forms defaulted to `NOMcom`. Words only D'AlemBERT gets
+  wrong are frequent function words (personal *il* tagged impersonal, *en*). Net, Candide loses 14
+  words on the 17th c. and 8 on the 16th, and gains 10 on the 18th. **[commit]**
+  `results/2026-11-26/pos_errors.json` from the script (the 12:36 figures came from an inline run).
+- Reading: no pipeline fault found. The gap is lexical and period coverage: D'AlemBERT's corpus is
+  curated, weighted towards the 17th c. and contains the fine-tuning text; ours is mostly 18th c.
+  press. Where both have read the period, Candide is level or ahead, and its errors are not on syntax.
+  The targeted fix is continued pretraining on 16th-17th c. text; first measure how much pre-1700 text
+  the corpus holds. Not before the deadline.
+- What this means for "more data": token count is not period coverage. 3.4B tokens of mostly 18th c.
+  OCR'd press teach less about 1600 than D'AlemBERT's 186M curated tokens over 41 epochs.
+
 ## 8. Decoder evaluation (2026-11-25)
 
 ### 8.1 Bits per byte against modern French models (claim A)
@@ -543,15 +567,27 @@ others.
   for both. The rule still needs the partners' agreement.
 - Predictions. Claude, 2026-11-25: <= 1% below 10 occurrences (held); 10-30% at 100+ (wrong:
   97%); the 48k branch at or above the full run (held: 22.3 vs 19.7 at 10-99).
-- **[pending]** What the reproduced passages are: `memprobe_b48k_dump.passages.jsonl` (same seed,
-  same passages). Formulae and boilerplate are expected; canon prose would be reported.
+- What the reproduced passages are (`memprobe_b48k_dump.passages.jsonl`, same seed and passages;
+  closed text, kept on the server, not committed; read 2026-11-26): 35 of the 36 passages seen 100+
+  times are the English front page Google Books adds to its scans ("This is a digital copy of a book
+  that was preserved for generations on library shelves..."). The reproduced passages seen 10-99
+  times are boilerplate: runs of page numbers, subscription notices of periodicals, privilege
+  notices. No canon prose. **[verify]** counts per kind for 10-99.
+- Consequence for the data paper: a 21st-century English text sits inside a corpus bounded at 1800,
+  repeated enough to be recited. The language filter keeps a file whose body is French, and the date
+  is that of the edition, so the digitiser's preface passes both. To count: files carrying it on
+  obtic1 (`grep -rlF "preserved for generations on library shelves"` and the French version over the
+  extracted text). **[pending]**
 
 ### 8.3 Generation (illustration only)
 - Clément, 2026-11-26, with the probe tool on the 48k branch: coherent continuations for in-
   distribution prompts at low temperature, incoherent above ~0.5. Continuations carry the marks of
   the OCR'd press that dominates the corpus: a digit right after the prompt (a flattened footnote
   call: "dont je suis l'auteur 5 a été..."), "i" for "1" ("figure i", "i°", "(i)"), spaces before
-  punctuation, period spellings ("appercevoir", "habitans"). Prediction for claim D (Claude,
+  punctuation, period spellings ("appercevoir", "habitans"). Adding a comma to the prompt removes the
+  digit: the model has learned where footnote calls fall in printed prose. This contradicts the data
+  paper's earlier sentence that the language filter leaves little OCR noise (corrected there).
+  Prediction for claim D (Claude,
   2026-11-26 12:30): a model that has learned OCR noise prefers the curated version of a passage
   less often than its loss on clean text would suggest; above 80% of pairs still, but not above 95%.
 

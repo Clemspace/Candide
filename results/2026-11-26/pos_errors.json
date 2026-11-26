@@ -1,0 +1,417 @@
+{
+ "a": "candide",
+ "b": "dalembert",
+ "a_file": "results/2026-11-26/pos_probe/final_short.preds.jsonl",
+ "b_file": "results/2026-11-26/pos_probe/dalembert_short.preds.jsonl",
+ "excluded_passages": 21,
+ "words": 5451,
+ "unseen_in_train_share_all": 0.1282333516785911,
+ "accuracy": {
+  "a": 0.9510181618051734,
+  "b": 0.9532195927352779
+ },
+ "only_a": {
+  "errors": 78,
+  "unseen_in_train_share": 0.358974358974359,
+  "by_century": {
+   "16": 44,
+   "17": 24,
+   "18": 10
+  },
+  "confusions": [
+   [
+    "ADJqua->NOMcom",
+    6
+   ],
+   [
+    "VERinf->NOMcom",
+    5
+   ],
+   [
+    "ADVgen->NOMcom",
+    3
+   ],
+   [
+    "VERcjg->PRE",
+    3
+   ],
+   [
+    "PRE->ADVgen",
+    3
+   ],
+   [
+    "VERppe->ADJqua",
+    3
+   ],
+   [
+    "INJ->VERcjg",
+    2
+   ],
+   [
+    "ADVgen->ADJqua",
+    2
+   ],
+   [
+    "PRE.DETdef->DETndf",
+    2
+   ],
+   [
+    "CONsub->ADVgen",
+    2
+   ],
+   [
+    "ADVgen->PROind",
+    2
+   ],
+   [
+    "PONpdr->PONfrt",
+    2
+   ],
+   [
+    "NOMpro->NOMcom",
+    2
+   ],
+   [
+    "ADVneg->ADVgen",
+    2
+   ],
+   [
+    "PROint->CONsub",
+    2
+   ]
+  ],
+  "forms": [
+   [
+    "que",
+    4
+   ],
+   [
+    "vecy",
+    2
+   ],
+   [
+    "Dya",
+    2
+   ],
+   [
+    "Des",
+    2
+   ],
+   [
+    "malle",
+    2
+   ],
+   [
+    "autres",
+    2
+   ],
+   [
+    "ia",
+    2
+   ],
+   [
+    "en",
+    2
+   ],
+   [
+    "»",
+    2
+   ],
+   [
+    "dit",
+    2
+   ],
+   [
+    "ceans",
+    1
+   ],
+   [
+    "mercy",
+    1
+   ],
+   [
+    "Hen",
+    1
+   ],
+   [
+    "cuyre",
+    1
+   ],
+   [
+    "voluntiers",
+    1
+   ]
+  ]
+ },
+ "only_b": {
+  "errors": 66,
+  "unseen_in_train_share": 0.16666666666666666,
+  "by_century": {
+   "16": 36,
+   "17": 10,
+   "18": 20
+  },
+  "confusions": [
+   [
+    "PROper->PROimp",
+    8
+   ],
+   [
+    "PRE->ADVgen",
+    5
+   ],
+   [
+    "NOMcom->ADJqua",
+    4
+   ],
+   [
+    "ADJqua->NOMcom",
+    4
+   ],
+   [
+    "PROind->ADJind",
+    3
+   ],
+   [
+    "CONsub->PROrel",
+    3
+   ],
+   [
+    "ADVneg->ADVgen",
+    3
+   ],
+   [
+    "NOMcom->VERcjg",
+    3
+   ],
+   [
+    "NOMcom->NOMpro",
+    2
+   ],
+   [
+    "ADJqua->ADVgen",
+    2
+   ],
+   [
+    "PRE->PROadv",
+    2
+   ],
+   [
+    "NOMcom->VERppe",
+    2
+   ],
+   [
+    "DETcar->ADJcar",
+    2
+   ],
+   [
+    "ADVgen->PRE.NOMcom",
+    2
+   ],
+   [
+    "NOMcom->VERinf",
+    1
+   ]
+  ],
+  "forms": [
+   [
+    "en",
+    7
+   ],
+   [
+    "Il",
+    5
+   ],
+   [
+    "il",
+    4
+   ],
+   [
+    "qu'",
+    2
+   ],
+   [
+    "Qu'",
+    2
+   ],
+   [
+    "pas",
+    2
+   ],
+   [
+    "Belle",
+    2
+   ],
+   [
+    "afin",
+    2
+   ],
+   [
+    "eglise",
+    1
+   ],
+   [
+    "haistre",
+    1
+   ],
+   [
+    "poure",
+    1
+   ],
+   [
+    "possible",
+    1
+   ],
+   [
+    "Droit",
+    1
+   ],
+   [
+    "soulcy",
+    1
+   ],
+   [
+    "Tout",
+    1
+   ]
+  ]
+ },
+ "both": {
+  "errors": 189,
+  "unseen_in_train_share": 0.24867724867724866,
+  "by_century": {
+   "16": 110,
+   "17": 50,
+   "18": 29
+  },
+  "confusions": [
+   [
+    "PRE->ADVgen",
+    28
+   ],
+   [
+    "ADVneg->ADVgen",
+    21
+   ],
+   [
+    "ADJqua->NOMcom",
+    10
+   ],
+   [
+    "DETndf->PRE.DETdef",
+    6
+   ],
+   [
+    "NOMpro->NOMcom",
+    6
+   ],
+   [
+    "PROper->PROimp",
+    6
+   ],
+   [
+    "NOMcom->ADJqua",
+    5
+   ],
+   [
+    "VERcjg->NOMcom",
+    5
+   ],
+   [
+    "NOMcom->NOMpro",
+    5
+   ],
+   [
+    "INJ->ADVgen",
+    4
+   ],
+   [
+    "ADVgen->NOMcom",
+    4
+   ],
+   [
+    "VERppa->ADJqua",
+    4
+   ],
+   [
+    "CONsub->PROrel",
+    4
+   ],
+   [
+    "CONsub->ADVgen",
+    3
+   ],
+   [
+    "NOMcom->VERcjg",
+    3
+   ]
+  ],
+  "forms": [
+   [
+    "en",
+    31
+   ],
+   [
+    "pas",
+    11
+   ],
+   [
+    "point",
+    7
+   ],
+   [
+    "des",
+    6
+   ],
+   [
+    "d'",
+    6
+   ],
+   [
+    "qu'",
+    3
+   ],
+   [
+    "Qu'",
+    3
+   ],
+   [
+    "que",
+    3
+   ],
+   [
+    "il",
+    3
+   ],
+   [
+    "Il",
+    3
+   ],
+   [
+    "bieu",
+    2
+   ],
+   [
+    "puisses",
+    2
+   ],
+   [
+    "Bref",
+    2
+   ],
+   [
+    "Que",
+    2
+   ],
+   [
+    "Tout",
+    2
+   ]
+  ]
+ },
+ "net_a_minus_b_by_century": {
+  "16": 8,
+  "17": 14,
+  "18": -10
+ }
+}

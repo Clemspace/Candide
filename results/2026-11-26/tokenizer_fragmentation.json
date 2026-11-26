@@ -1,0 +1,158 @@
+{
+ "candide": {
+  "normalised/16": {
+   "words": 2603,
+   "pieces_per_word": 1.1375336150595468,
+   "share_3plus": 0.02343449865539762
+  },
+  "normalised/17": {
+   "words": 2629,
+   "pieces_per_word": 1.101939901103081,
+   "share_3plus": 0.015214910612400151
+  },
+  "normalised/18": {
+   "words": 2785,
+   "pieces_per_word": 1.110592459605027,
+   "share_3plus": 0.020466786355475764
+  },
+  "normalised/19": {
+   "words": 2740,
+   "pieces_per_word": 1.1474452554744525,
+   "share_3plus": 0.025182481751824817
+  },
+  "normalised/20": {
+   "words": 2740,
+   "pieces_per_word": 1.1700729927007298,
+   "share_3plus": 0.03394160583941606
+  },
+  "original/16": {
+   "words": 2603,
+   "pieces_per_word": 1.2151363810987321,
+   "share_3plus": 0.043027276219746446
+  },
+  "original/17": {
+   "words": 2629,
+   "pieces_per_word": 1.1373145682769115,
+   "share_3plus": 0.022441993153290225
+  },
+  "original/18": {
+   "words": 2785,
+   "pieces_per_word": 1.110951526032316,
+   "share_3plus": 0.02118491921005386
+  },
+  "original/19": {
+   "words": 2740,
+   "pieces_per_word": 1.1474452554744525,
+   "share_3plus": 0.025182481751824817
+  },
+  "original/20": {
+   "words": 2740,
+   "pieces_per_word": 1.1700729927007298,
+   "share_3plus": 0.03394160583941606
+  }
+ },
+ "dalembert": {
+  "normalised/16": {
+   "words": 2603,
+   "pieces_per_word": 1.1521321552055321,
+   "share_3plus": 0.014982712255090281
+  },
+  "normalised/17": {
+   "words": 2629,
+   "pieces_per_word": 1.1205781666032713,
+   "share_3plus": 0.009509319132750094
+  },
+  "normalised/18": {
+   "words": 2785,
+   "pieces_per_word": 1.131777378815081,
+   "share_3plus": 0.012208258527827648
+  },
+  "normalised/19": {
+   "words": 2740,
+   "pieces_per_word": 1.145985401459854,
+   "share_3plus": 0.013138686131386862
+  },
+  "normalised/20": {
+   "words": 2740,
+   "pieces_per_word": 1.1653284671532846,
+   "share_3plus": 0.02408759124087591
+  },
+  "original/16": {
+   "words": 2603,
+   "pieces_per_word": 1.2036112178255858,
+   "share_3plus": 0.027660391855551286
+  },
+  "original/17": {
+   "words": 2629,
+   "pieces_per_word": 1.1529098516546215,
+   "share_3plus": 0.0197793837961202
+  },
+  "original/18": {
+   "words": 2785,
+   "pieces_per_word": 1.1450628366247755,
+   "share_3plus": 0.01615798922800718
+  },
+  "original/19": {
+   "words": 2740,
+   "pieces_per_word": 1.145985401459854,
+   "share_3plus": 0.013138686131386862
+  },
+  "original/20": {
+   "words": 2740,
+   "pieces_per_word": 1.1653284671532846,
+   "share_3plus": 0.02408759124087591
+  }
+ },
+ "camembert": {
+  "normalised/16": {
+   "words": 2603,
+   "pieces_per_word": 1.3311563580484056,
+   "share_3plus": 0.032654629273914715
+  },
+  "normalised/17": {
+   "words": 2629,
+   "pieces_per_word": 1.2753898820844427,
+   "share_3plus": 0.026626093571700267
+  },
+  "normalised/18": {
+   "words": 2785,
+   "pieces_per_word": 1.304129263913824,
+   "share_3plus": 0.02621184919210054
+  },
+  "normalised/19": {
+   "words": 2740,
+   "pieces_per_word": 1.3156934306569343,
+   "share_3plus": 0.027007299270072994
+  },
+  "normalised/20": {
+   "words": 2740,
+   "pieces_per_word": 1.3288321167883212,
+   "share_3plus": 0.033576642335766425
+  },
+  "original/16": {
+   "words": 2603,
+   "pieces_per_word": 1.5186323472915866,
+   "share_3plus": 0.08835958509412217
+  },
+  "original/17": {
+   "words": 2629,
+   "pieces_per_word": 1.4092810954735642,
+   "share_3plus": 0.0600988969189806
+  },
+  "original/18": {
+   "words": 2785,
+   "pieces_per_word": 1.341113105924596,
+   "share_3plus": 0.04021543985637343
+  },
+  "original/19": {
+   "words": 2740,
+   "pieces_per_word": 1.3156934306569343,
+   "share_3plus": 0.027007299270072994
+  },
+  "original/20": {
+   "words": 2740,
+   "pieces_per_word": 1.3288321167883212,
+   "share_3plus": 0.033576642335766425
+  }
+ }
+}
