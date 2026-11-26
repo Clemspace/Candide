@@ -389,3 +389,6 @@ install_cuda.sh
 # tracked result files (small JSON)
 !/results/
 !/results/**
+
+# closed-corpus text extracted by evaluation scripts: never commit
+*.passages.jsonl

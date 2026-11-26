@@ -590,6 +590,28 @@ or behind; was something missed or broken? Checks, each with a prediction writte
   Prediction for claim D (Claude,
   2026-11-26 12:30): a model that has learned OCR noise prefers the curated version of a passage
   less often than its loss on clean text would suggest; above 80% of pairs still, but not above 95%.
+- Google notice count (Clément, obtic1, 2026-11-26 14:30): the English notice is in 595 files of
+  `extracted_v1f`. **[pending]** French version, sub-corpora, and how many of these files were kept.
+
+### 8.5 Claim D: curated against OCR — design (2026-11-26 14:50)
+- Pairs from the dedup manifest (`scripts/ocr_pairs.py`): a `near_dup` file and its `duplicate_of`,
+  one curated and one OCR (defaults: curated `modern_canon`; OCR `modern_archive`, `modern_press`
+  and any path with `bpt6k`). Passages of 120 words aligned by word 4-grams unique in both files,
+  kept when 0.80 <= difflib ratio < 0.995 (same text, not identical).
+- Confound found while writing it: the curated file is the one kept, so the model trained on it and
+  never on its OCR twin. A preference for the curated side would partly be recognition. Validation
+  files are chosen among kept files sharing <= 2% of windows with other *kept* files, so a
+  validation file can still have a removed OCR twin: those pairs (`val`) were seen by neither side
+  and are the test. Pairs whose curated side was trained on (`train`) are reported apart, and the
+  difference between the two sets measures what having read the text adds.
+- Measure: share of pairs where the model gives the curated passage fewer bits per byte (per byte,
+  because the two spans can differ in length); also total. Same pairs for GPT-fr and CroissantLLM,
+  which have read neither side as far as we know.
+- The prediction of 8.3 applies to the `val` set. Added before the run (Claude, 14:50): `train` above
+  `val`. If the dry run finds fewer than about 30 `val` file pairs, widening the curated tiers
+  (dictionaries, letters) is a decision for Clément, not a default.
+- The pair files hold closed text: written under `/data/pretrain_candide/claimD/`, never committed.
+  Committed: `pairs.stats.json` and the score summaries (ids are file stems, no text).
 
 ### 8.4 Claims B and C
 - Minimal pairs (B) and the horizon test (C) are declared as next work: each needs a validated item
