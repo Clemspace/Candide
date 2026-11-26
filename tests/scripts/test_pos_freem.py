@@ -176,3 +176,12 @@ def test_summary_means_and_read_minus_clean(tmp_path):
     assert s["mean"] == pytest.approx(0.93) and s["clean"] == pytest.approx(0.92)
     assert s["read_minus_clean"]["diff"] == pytest.approx(0.09)
     assert s["read_minus_clean"]["clean"]["words"] == 100
+
+
+def test_summary_aggregates_seeds(tmp_path):
+    p1 = _result(tmp_path, "final_quick_s1", [0.90, 0.93, 0.96], clean=[0.90, 0.93, 0.96])
+    p2 = _result(tmp_path, "final_quick_s2", [0.92, 0.95, 0.98], clean=[0.92, 0.95, 0.98])
+    a = ps.summarize([p1, p2], None, 0.05)["aggregate"]["final_quick"]
+    assert a["seeds"] == 2 and a["clean"]["mean"] == pytest.approx(0.94)
+    assert a["clean"]["sd"] == pytest.approx(0.01 * 2 ** 0.5)
+    assert a["clean_centuries"]["18"]["mean"] == pytest.approx(0.97)

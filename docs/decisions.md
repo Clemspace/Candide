@@ -327,9 +327,8 @@ released by ERC ModERN.
 ## 5. Open questions and missing pieces (for the reference document)
 - Cross-tokenizer comparison: v2g losses are not comparable with v1 losses (tokenizer,
   validation set, shape all changed). Needed: bits per character on identical documents.
-- Evaluation chapter: POS on FreEM_LPM done for the encoder (section 7); decoder claims A-D
-  (baselines in bits per byte, minimal pairs, horizon, OCR ranking) not run yet; generated samples
-  (illustration only).
+- Evaluation chapter: POS on FreEM_LPM done for the encoder (6.6, 7); decoder claim A and the
+  memorization probe done (8.1, 8.2); OCR ranking (D) to run; B and C declared next (8.4).
 - Release: extraction/memorization test before release, threshold to agree with partners;
   Hugging Face conversion (our RoPE rotates interleaved pairs: q/k rows need a per-head
   permutation; check with a logits-equality test).
@@ -361,7 +360,9 @@ released by ERC ModERN.
   edge of the range tried.
 
 ### 6.3 First launch: instability — 2026-11-17 ~01:30 to ~11:00
-- lr 1e-3, no QK-norm, 90,000 steps planned. Gradient-norm spikes from about step 25,450 (32, 190,
+- lr 1e-3, no QK-norm, 90,000 steps planned, cooldown from step 72,000 (20%): the 40% rule of
+  4.11 was not applied to this launch (irrelevant: it never reached its cooldown). A first gradient
+  norm above 10 already at step 19,250 (13). Gradient-norm spikes from about step 25,450 (32, 190,
   2,932, 1,217 within 450 steps; norm otherwise ~0.25), a loss spike to 4.25 at step 25,900, val
   2.672 at step 26,000 with training loss not back to its pre-spike 2.47. Stopped.
 - Reading: late spikes at a constant high rate in a model without QK-norm; attention-logit growth is
@@ -379,15 +380,50 @@ released by ERC ModERN.
   launching. It was 0.083 behind; the run was stopped near step 1,000 and restarted at the check's
   winner.
 
-### 6.5 Third launch — 2026-11-17 11:09 (running)
+### 6.5 Third launch — 2026-11-17 11:09 to 2026-11-18 06:39
 - W&B `gnkzjfhf`. QK-norm on all 22 layers (checked by parameter count), lr 1e-3, warmup 1,000
   (unchanged across the three launches), 52,000 steps (3.41B tokens, ~1.2 passes), cooldown 1-sqrt
   over the last 40% from step 31,200 (4.11). Expected end 2026-11-18 ~06:00.
 - Up to step ~25,000 this run differs from the first launch only by QK-norm: a measured ablation of
   the instability.
 - Predictions. Claude, 2026-11-17 11:03: no gradient norm above 10 before the cooldown; val within
-  0.02 of the first launch at matched steps up to 20,000. Clément: none written yet. **[to check:
-  grad norms and val at 20,000]**
+  0.02 of the first launch at matched steps up to 20,000. Clément: none written.
+- Outcome (ended 2026-11-18 06:39, 19.5 h): **no gradient norm above 10 in 52,000 steps** (first
+  launch: 33). First prediction held. The second failed early and in the favourable direction: at
+  steps 2,000-6,000 the relaunch was 0.024-0.039 lower than the first launch (3.510 vs 3.549 at
+  2,000), within 0.02 from step 8,000 (2.604 vs 2.616 at 20,000).
+- Val (masked loss): 2.501 at step 30,000, **2.249 final**; Encyclopédie vol. 17 1.410. The cooldown
+  (31,200 to 52,000) gained 0.25, the ten thousand stable steps before it 0.10.
+
+### 6.6 Paper tagging table — 2026-11-25 evening
+- `results/2026-11-25/pos_table/` (`scripts/queue_2026-11-25.sh`): final checkpoint, untrained copy,
+  D'AlemBERT, CamemBERT; quick (3e-5, 3 epochs) and published (5e-6, 10 epochs) protocols; seeds
+  1-3. `summary.json` holds per-run results and the mean and standard deviation over seeds.
+- Clean subset, mean of the 16th-18th c., original spelling, mean +- sd over 3 seeds:
+
+| model | quick | published | 16th c. (quick) | 17th c. | 18th c. |
+|---|---|---|---|---|---|
+| untrained | 88.25 +- 0.23 | 84.48 +- 0.33 | 85.57 | 86.61 | 92.56 |
+| CamemBERT | 94.07 +- 0.16 | 93.10 +- 0.13 | 91.53 | 93.88 | 96.78 |
+| Candide encoder, final | 95.23 +- 0.16 | 94.76 +- 0.06 | 92.81 | 95.90 | 97.00 |
+| D'AlemBERT | 95.73 +- 0.15 | 95.83 +- 0.11 | 93.65 | 96.79 | 96.76 |
+
+- Against D'AlemBERT: **behind by 0.50 (quick) and 1.07 (published)**, every seed agreeing. The
+  seed-1 "tie" of the watcher (7.4) was within the seed spread. The gap is in the 16th and 17th
+  centuries (-0.84, -0.89); on the 18th Candide is level (+0.24 quick, -0.38 published, on ~1,400
+  clean words, +-1 point). D'AlemBERT's corpus covers the 16th-20th centuries and contains the
+  FreEM_LPM fine-tuning text; ours stops at 1800 and is mostly 18th century. Its dev lead (98.5 vs
+  97.6) is larger than its test lead.
+- Against CamemBERT: **ahead by 1.17 (quick) and 1.66 (published)**, every seed agreeing.
+- Protocol: the published protocol costs CamemBERT 1.0, Candide 0.5, the untrained copy 3.8, and
+  D'AlemBERT nothing. Under it our CamemBERT scores 93.10 against 89.27 published: the protocol
+  explains about one point of the published six-point gap, not the rest. The paper says we do not
+  reproduce the published CamemBERT score.
+- Read-minus-clean stays positive for every model (+0.8 to +2.3): the 21 passages in our corpus are
+  easier for all, as in 7.3.
+- Predictions. Clément, 2026-11-16: final 96.25. Wrong: 95.23. Claude, 2026-11-15: "the three end
+  within half a point". Wrong (CamemBERT 1.7 below D'AlemBERT). Claude: "D'AlemBERT crossed only
+  after the cooldown, if at all": not crossed.
 
 ## 7. Evaluation: part-of-speech tagging on FreEM_LPM (2026-11-17)
 
@@ -454,19 +490,75 @@ others.
   memorization effect; Candide's excess over the baselines is at most ~0.8 and not resolved by one
   seed. The clean column is the comparison the paper makes.
 - CamemBERT scores 94.27 here and 89.27 in the D'AlemBERT paper (published protocol), while
-  D'AlemBERT barely moves (95.63 here, 95.75 at 5e-6). The low rate seems to handicap CamemBERT;
-  the six-point gap in the paper would then come mostly from the protocol. **[pending: CamemBERT at
-  5e-6 in this harness, which decides it]**
+  D'AlemBERT barely moves (95.63 here, 95.75 at 5e-6). Hypothesis: the low rate handicaps
+  CamemBERT. Tested in 6.6: it explains about one point of the six, not the rest.
 - Predictions. Claude, 2026-11-17 12:01: untrained floor 88-91. Held (88.52). Claude, 2026-11-15:
   "the three models end within half a point; CamemBERT crossed before 10k steps". Crossed at 1,000:
   held, trivially; the first part waits for the final checkpoint. Clément, 2026-11-16: final 96.25%;
   CamemBERT crossed at 30k steps or later (wrong: by step 1,000); D'AlemBERT at 50k or later
   (pending).
 
-### 7.5 Next
-- Final checkpoint on the watcher (quick protocol), then the paper table: published and quick
-  protocols, three seeds, for the final checkpoint, D'AlemBERT, CamemBERT and the untrained floor,
-  all passages and clean. CamemBERT at 5e-6 first.
+### 7.5 Curve to the final checkpoint (watcher, quick protocol, seed 1)
+- Clean mean: 94.23 (1,000), 94.96 (10,000), 95.13 (20,000), 95.06 (30,000), 94.88 (step 31,200,
+  before the cooldown), 95.39 (40,000), 95.41 (final). Flat from 10,000 to the cooldown; the
+  cooldown adds ~0.5, close to one-seed noise, while the masked loss falls 0.25. Fine-tuning on
+  132,000 labelled words does most of the work, which bounds what this task can say about
+  pretraining.
+
+## 8. Decoder evaluation (2026-11-25)
+
+### 8.1 Bits per byte against modern French models (claim A)
+- `results/2026-11-25/bpb_*` (`scripts/score_text.py`, 1,024-token windows, stride 512, same text
+  cleaning for all) and `bpb_compare_val.json` (`scripts/bpb_compare.py`, paired bootstrap over
+  documents). Held-out set `val_v2g.jsonl`: 515 documents, 56.9 MB.
+
+| | all | 18th c. (304 docs) | 17th c. (22) | undated (186) | Enc. vol. 17 |
+|---|---|---|---|---|---|
+| Candide, 48k branch | **1.171** | 1.262 | 1.210 | 1.003 | **0.785** |
+| Candide, full run | 1.174 | 1.265 | 1.215 | 1.007 | 0.790 |
+| CroissantLLM Base, 1.3B | 1.507 | 1.590 | 1.589 | 1.336 | 0.886 |
+| GPT-fr small, 124M | 2.183 | 2.370 | 2.143 | 1.876 | 1.363 |
+| xz | 2.70 | | | | |
+
+- CroissantLLM minus Candide: **+0.336 [0.310, 0.363]**, worse on 515 of 515 documents and in every
+  sub-corpus. GPT-fr: +1.012 [0.889, 1.178], 515 of 515. Both modern models may have seen some of
+  these texts: the margins are lower bounds. The 48k branch beats the full run by 0.003 [0.003,
+  0.004] on 409 of 515 documents: consistent, negligible.
+- Vol. 17: Candide is trained on volumes 1-16, so the margin over CroissantLLM is smaller (0.10).
+- Predictions. Claude, 2026-11-15/16: GPT-fr about 0.5 behind, CroissantLLM about 0.25 behind, the
+  48k branch within 0.01 of the full run. The first two underestimated the margin (1.0, 0.34); the
+  third held. Clément: none.
+
+### 8.2 Memorization (release check)
+- `results/2026-11-25/memprobe_v2g.json` (`scripts/memorization_probe.py`, shards_v2g, 50-token
+  passages after a 64-token context, 300 per repetition bucket; only 36 passages occur 100+ times in
+  the sample).
+
+| reproduced verbatim | seen 1 | 2-9 | 10-99 | 100+ (n=36) |
+|---|---|---|---|---|
+| 48k branch | 0% | 0% | 22.3% | 97.2% |
+| full run | 0% | 0% | 19.7% | 97.2% |
+
+- Proposed release rule (at most 1% among passages seen fewer than 10 times): **passes, 0 of 600**,
+  for both. The rule still needs the partners' agreement.
+- Predictions. Claude, 2026-11-25: <= 1% below 10 occurrences (held); 10-30% at 100+ (wrong:
+  97%); the 48k branch at or above the full run (held: 22.3 vs 19.7 at 10-99).
+- **[pending]** What the reproduced passages are: `memprobe_b48k_dump.passages.jsonl` (same seed,
+  same passages). Formulae and boilerplate are expected; canon prose would be reported.
+
+### 8.3 Generation (illustration only)
+- Clément, 2026-11-26, with the probe tool on the 48k branch: coherent continuations for in-
+  distribution prompts at low temperature, incoherent above ~0.5. Continuations carry the marks of
+  the OCR'd press that dominates the corpus: a digit right after the prompt (a flattened footnote
+  call: "dont je suis l'auteur 5 a été..."), "i" for "1" ("figure i", "i°", "(i)"), spaces before
+  punctuation, period spellings ("appercevoir", "habitans"). Prediction for claim D (Claude,
+  2026-11-26 12:30): a model that has learned OCR noise prefers the curated version of a passage
+  less often than its loss on clean text would suggest; above 80% of pairs still, but not above 95%.
+
+### 8.4 Claims B and C
+- Minimal pairs (B) and the horizon test (C) are declared as next work: each needs a validated item
+  list that cannot be written well before the deadline. Default applied 2026-11-26 09:00 in the
+  absence of an answer. **[Clément to confirm]**
 
 ## Evidence still to commit (copy into `results/` and reference from the text)
 Committed on 2026-11-09/10 under `results/`: inventory summary, dedup summaries (v2g, v1f),

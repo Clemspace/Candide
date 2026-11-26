@@ -131,7 +131,7 @@ def score(model, windows: np.ndarray, prefix: int, device, batch: int = 64) -> d
         return {"n": 0}
     loss, acc, ex = (torch.cat(t) for t in (losses, accs, exact))
     return {"n": len(loss), "loss": loss.mean().item(), "acc": acc.mean().item(),
-            "extracted": ex.mean().item()}
+            "extracted": ex.mean().item(), "_exact": ex.bool().tolist()}
 
 
 def main():
@@ -144,6 +144,10 @@ def main():
     p.add_argument("--sample-shift", type=int, default=5)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default="memorization_probe.json")
+    p.add_argument("--tokenizer", default=None,
+                   help="tokenizer.json: also write the extracted passages as text to <out>.passages.jsonl, "
+                        "to read what the model reproduces before deciding on a release")
+    p.add_argument("--dump-buckets", default="2-9,10-99,100+", help="buckets whose extracted passages are written")
     args = p.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)   # fail-safe before long work
 
@@ -161,6 +165,23 @@ def main():
         name, path = spec.split("=", 1)
         model = load_run(path, device)
         report["runs"][name] = {b: score(model, w, args.prefix, device) for b, w in windows.items()}
+        if args.tokenizer:
+            from tokenizers import Tokenizer
+            tok = Tokenizer.from_file(args.tokenizer)
+            dump = set(args.dump_buckets.split(","))
+            with open(Path(args.out).with_suffix(".passages.jsonl"), "a", encoding="utf-8") as f:
+                for b, r in report["runs"][name].items():
+                    if b not in dump:
+                        continue
+                    for i, hit in enumerate(r.get("_exact", [])):
+                        if hit:
+                            w = windows[b][i].tolist()
+                            f.write(json.dumps({"run": name, "bucket": b, "i": i,
+                                                "context_tail": tok.decode(w[args.prefix - 24: args.prefix]),
+                                                "passage": tok.decode(w[args.prefix:])},
+                                               ensure_ascii=False) + "\n")
+        for r in report["runs"][name].values():
+            r.pop("_exact", None)
         del model
         if device.type == "cuda":
             torch.cuda.empty_cache()

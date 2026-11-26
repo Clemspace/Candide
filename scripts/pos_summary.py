@@ -73,7 +73,31 @@ def summarize(paths, overlap: dict | None, max_overlap: float) -> dict:
         if "test_files" in r and excluded:
             row["read_minus_clean"] = read_minus_clean(r["test_files"], excluded)
         rows[Path(p).stem] = row
-    return {"max_overlap": max_overlap, "excluded_passages": len(excluded), "results": rows}
+    return {"max_overlap": max_overlap, "excluded_passages": len(excluded), "results": rows,
+            "aggregate": aggregate(rows)}
+
+
+def aggregate(rows: dict) -> dict:
+    """Mean and sample standard deviation over seeds for result names ending in _s<seed>."""
+    import re
+    import statistics as st
+    groups = {}
+    for name, row in rows.items():
+        m = re.fullmatch(r"(.+)_s(\d+)", name)
+        if m:
+            groups.setdefault(m.group(1), []).append(row)
+    out = {}
+    for g, rs in sorted(groups.items()):
+        def stat(get):
+            v = [get(r) for r in rs]
+            v = [x for x in v if x is not None]
+            return {"mean": st.mean(v), "sd": st.stdev(v) if len(v) > 1 else 0.0, "n": len(v)} if v else None
+        cents = {c: stat(lambda r, c=c: r["clean_centuries"].get(f"original/{c}")) for c in CENTURIES}
+        out[g] = {"seeds": len(rs), "mean": stat(lambda r: r["mean"]), "clean": stat(lambda r: r["clean"]),
+                  "dev": stat(lambda r: r["dev_final"]),
+                  "clean_centuries": cents,
+                  "read_minus_clean": stat(lambda r: (r.get("read_minus_clean") or {}).get("diff"))}
+    return out
 
 
 def main():
