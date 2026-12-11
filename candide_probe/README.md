@@ -1,7 +1,7 @@
 # Candide probe
 
-An inference and inspection tool for checkpoints written by
-`ramanujan/training/train_candide18c.py`. It reads each model's architecture from the
+An inference and inspection tool for the released generative model and for checkpoints
+written by `ramanujan/training/train_candide18c.py`. It reads each model's architecture from the
 config pickled in the checkpoint and rebuilds it with the trainer's own `setup_model`
 (loaded strictly, no `strict=False`). The same tool therefore opens the 29L GPT+ full run,
 its branched cooldowns and the pilot anGPT arms without any change.
@@ -14,6 +14,20 @@ PYTHONPATH=. python -m candide_probe --runs runs/ \
 # on the laptop
 ssh -N -L 7860:127.0.0.1:7860 obtic-gpu1     # then open http://127.0.0.1:7860
 ```
+
+## With the released model (Hugging Face)
+
+```
+pip install -r requirements.txt safetensors huggingface_hub
+huggingface-cli download Clemspace/CandideDecoder --local-dir release/CandideDecoder
+PYTHONPATH=. python -m candide_probe --runs release/
+# then open http://127.0.0.1:7860
+```
+
+A released directory (`model.safetensors`, `config.json`, `tokenizer.json`, `release.json`)
+is listed as `<directory>/release`, and its `tokenizer.json` is used when `--tokenizer` is not
+given. It runs on CPU; a GPU makes the attention and lens views faster. Only the generative
+model is served: the encoder has no next-word predictions to show.
 
 The server uses only the standard library plus `torch` and `tokenizers`. It listens on
 127.0.0.1 by default. `--runs` takes run directories or `.pt` files; every

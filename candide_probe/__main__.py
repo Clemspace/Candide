@@ -11,8 +11,11 @@ DEFAULT_TOKENIZER = "/data/pretrain_candide/tokenizer_v2g/tokenizer.json"
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m candide_probe", description=__doc__)
     ap.add_argument("--runs", nargs="+", default=["runs"],
-                    help="run directories or checkpoint files; every */checkpoints/*.pt below is listed")
-    ap.add_argument("--tokenizer", default=DEFAULT_TOKENIZER, help="tokenizer.json of the checkpoints (v2g)")
+                    help="run directories, checkpoint files, or released model directories (Hugging Face "
+                         "download); every */checkpoints/*.pt and released decoder below is listed")
+    ap.add_argument("--tokenizer", default=None,
+                    help="tokenizer.json of the checkpoints (default: the one in a released directory, "
+                         f"else {DEFAULT_TOKENIZER})")
     ap.add_argument("--host", default="127.0.0.1", help="default: local only (reach it with ssh -L)")
     ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--device", default=None, help="default: cuda if available, else cpu")
@@ -21,6 +24,11 @@ def main(argv=None) -> int:
     ap.add_argument("--demo", action="store_true", help="random numbers, no model: to work on the interface")
     ap.add_argument("--selftest", metavar="CKPT", help="check the engine on one checkpoint and exit")
     args = ap.parse_args(argv)
+
+    if args.tokenizer is None:
+        from .checkpoints import release_tokenizer
+        found = release_tokenizer(args.runs)
+        args.tokenizer = str(found) if found else DEFAULT_TOKENIZER
 
     if args.selftest:
         import torch

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or the models, please cite it as below."
 title: "Candide: language models of French bounded at 1800, and the pipeline to train them"
-version: "1.0.0-dh2027"
+version: "1.0.1-dh2027"
 date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/Clemspace/Candide"

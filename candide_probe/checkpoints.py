@@ -7,11 +7,17 @@ scripts/memorization_probe.load_run does, so any architecture the trainer can bu
 (GPT+, anGPT, any shape) loads without being described here. Nothing is loaded with
 strict=False: a key mismatch is an error, not a warning.
 
+A released model directory (scripts/export_release.py: model.safetensors, config.json,
+tokenizer.json, release.json; what is published on Hugging Face) is listed and loaded too,
+with scripts/export_release.load_decoder.
+
 Discovery and file listing need no PyTorch; reading metadata and loading do.
 """
 from __future__ import annotations
 
 import importlib
+import importlib.util
+import json
 import re
 import threading
 from collections import OrderedDict
@@ -50,6 +56,11 @@ def discover(roots: Iterable[str | Path]) -> list[CheckpointRef]:
     found: dict[Path, CheckpointRef] = {}
     for root in roots:
         root = Path(root).expanduser()
+        if root.is_dir():
+            for d in release_dirs(root):
+                st = (d / "model.safetensors").stat()
+                size = sum(f.stat().st_size for f in d.iterdir() if f.is_file())
+                found[d] = CheckpointRef(f"{d.name}/release", d, d.name, "release", size / 1e6, st.st_mtime)
         if root.is_file() and root.suffix == ".pt":
             paths, base = [root], root.parent.parent if root.parent.name == "checkpoints" else root.parent
         elif root.is_dir():
@@ -76,6 +87,49 @@ def discover(roots: Iterable[str | Path]) -> list[CheckpointRef]:
     return refs
 
 
+def is_release_dir(d: Path) -> bool:
+    return d.is_dir() and (d / "model.safetensors").exists() and (d / "config.json").exists()
+
+
+def release_dirs(root: Path) -> list[Path]:
+    """Released generative-model directories at or below root. The encoder is not served
+    here: release.json says which kind a directory holds."""
+    cands = [root] if is_release_dir(root) else [p.parent for p in root.rglob("model.safetensors")]
+    out = []
+    for d in cands:
+        d = d.resolve()
+        if not is_release_dir(d):
+            continue
+        try:
+            rel = json.loads((d / "release.json").read_text()) if (d / "release.json").exists() else {}
+            cfg = json.loads((d / "config.json").read_text())
+        except (OSError, ValueError):
+            continue
+        kind = rel.get("kind") or ("encoder" if "local_attention" in cfg else "decoder")
+        if kind == "decoder":
+            out.append(d)
+    return out
+
+
+def release_tokenizer(roots: Iterable[str | Path]) -> Optional[Path]:
+    """tokenizer.json of the first released directory under the roots, if any."""
+    for root in roots:
+        root = Path(root).expanduser()
+        if root.is_dir():
+            for d in release_dirs(root):
+                if (d / "tokenizer.json").exists():
+                    return d / "tokenizer.json"
+    return None
+
+
+def _export_release():
+    from .text import REPO
+    spec = importlib.util.spec_from_file_location("export_release", REPO / "scripts" / "export_release.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 # ── Configuration ────────────────────────────────────────────────────────────
 
 def trainer_module():
@@ -99,6 +153,13 @@ def _as_dict(section) -> dict:
 
 def _torch_load(path: Path):
     import torch
+    if Path(path).is_dir():                     # a released directory: no pickle, no optimizer
+        from safetensors.torch import load_file
+        d = Path(path)
+        rel = json.loads((d / "release.json").read_text()) if (d / "release.json").exists() else {}
+        return {"_release_dir": str(d), "model": load_file(str(d / "model.safetensors")),
+                "config": {"model": json.loads((d / "config.json").read_text())},
+                "step": int(rel.get("step", 0))}
     trainer_module()            # before unpickling: the run pickled its config classes as __main__.*
     try:            # mmap: reading the config of a 2.7 GB checkpoint touches only the header
         return torch.load(path, map_location="cpu", weights_only=False, mmap=True)
@@ -189,6 +250,8 @@ def _tokens_per_step(t: dict, d: dict) -> Optional[int]:
 
 def build(ckpt: dict, device: str):
     """The model of a checkpoint, rebuilt by the trainer and loaded strictly."""
+    if "_release_dir" in ckpt:                  # tied weights are restored by load_model
+        return _export_release().load_decoder(ckpt["_release_dir"], device)
     T = trainer_module()
     model_cfg, _, _ = _sections(ckpt)
     if isinstance(model_cfg, dict):

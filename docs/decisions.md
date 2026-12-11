@@ -674,3 +674,12 @@ probes (s1, s2), clean rescoring, throughput bench, LR check. Still missing:
 - Known debt, after the deadline: package name `ramanujan`, unused modules (flow, foundation,
   reasoning, demo-llama), `/data/...` defaults in 27 files, sub-corpora set in `prepare_shards.py`
   instead of a config, no CI, no public sample corpus, no transformers integration.
+
+### 9.3 v1.0.1-dh2027: the probe opens the released weights (2026-12-11)
+- In v1.0.0 the browser probe opened only training checkpoints (pickled, with optimizer state),
+  which are not published, while the models paper says it "runs on the released checkpoints".
+  v1.0.1 makes that true: `candide_probe` lists a released decoder directory (as downloaded
+  from Hugging Face), loads it with `export_release.load_decoder`, and takes its tokenizer
+  from the directory. Released encoder directories are skipped (`release.json` kind).
+  Test: `tests/probe/test_probe_release_dir.py`.
+- v1.0.0-dh2027 stays as the tag the papers cite; both are released on GitHub and archived.

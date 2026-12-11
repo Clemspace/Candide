@@ -51,6 +51,17 @@ PYTHONPATH=. python scripts/score_text.py --model hf:croissantllm/CroissantLLMBa
     --files my_texts/*.txt --out results/mine/croissant
 ```
 
+## Question the model in your browser
+
+The probe shades each word of a passage by how surprising the model found it, lists the
+words it expected instead, compares readings, and shows its attention and logit lens:
+
+```bash
+PYTHONPATH=. python -m candide_probe --runs release/     # after the download above
+```
+
+Then open http://127.0.0.1:7860. See [candide_probe/README.md](candide_probe/README.md).
+
 ## Train a period model on your own corpus, and share it
 
 The pipeline is meant for other collections, languages and periods. Teams who train a
