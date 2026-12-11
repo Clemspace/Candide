@@ -1,77 +1,119 @@
 # Candide: language models of French bounded at 1800
 
-Candide is a pair of language models of French trained only on print dated in or before
-1800, from the collections of the ERC ModERN project (Sorbonne Université, ENS, University
-of Oxford), and the open pipeline that produced them.
+[![Generative model](https://img.shields.io/badge/%F0%9F%A4%97-CandideDecoder-yellow)](https://huggingface.co/Clemspace/CandideDecoder)
+[![Encoder](https://img.shields.io/badge/%F0%9F%A4%97-CandideEncoder-yellow)](https://huggingface.co/Clemspace/CandideEncoder)
+[![Release](https://img.shields.io/github/v/tag/Clemspace/Candide?filter=*dh2027&label=release)](https://github.com/Clemspace/Candide/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-- **A generative model** (224M parameters): reads period French with fewer bits per byte
-  than modern French models up to ten times its size, and is released as a base model.
-- **An encoder** (136M parameters, ModernBERT architecture): for tagging and
-  classification of period text.
-- **The pipeline**: from a folder of TEI files to a trained and evaluated model on one GPU.
-  See [docs/train_your_own.md](docs/train_your_own.md).
-- **Tools to question the models**: a scorer for any text and any model
-  (`scripts/score_text.py`) and a browser probe (`candide_probe/`).
-- **A record**: every decision, prediction and number of the project is traced in
+Candide is a pair of language models of French trained only on print dated in or before
+1800, from the collections of the ERC ModERN project (Sorbonne Université, École Normale
+Supérieure, University of Oxford), and the open pipeline that produced them.
+
+A model trained this way does not know how the Revolution ended. It is an instrument for
+reading the period: it measures how expected a passage, a reading or a spelling is under
+French print before 1800, and it carries the traces of the archive it was trained on, which
+the companion paper reads back as evidence about that archive.
+
+- **A generative model** (224M parameters), released as a base model.
+- **An encoder** (136M parameters, ModernBERT architecture), for tagging and classifying
+  period text.
+- **The pipeline**, from a folder of TEI files to a trained and evaluated model on one GPU:
+  [docs/train_your_own.md](docs/train_your_own.md).
+- **Tools to question the models**: a scorer for any text and any model, and a browser probe.
+- **The record**: every decision, prediction and number of the project, in
   [docs/decisions.md](docs/decisions.md) and the result files under `results/`.
 
-The training corpus is closed and is not distributed. What it contains, and how it shaped
-the models, is documented in the companion paper and in `docs/decisions.md`.
+The training corpus is closed and is not distributed.
 
-## Release `v1.0.0-dh2027`
+## Results at a glance
 
-This release is the code freeze for two papers submitted to DH2027 (Galway):
+Bits per byte on 515 held-out files of French print before 1800 (lower is better):
 
-- *Cultivating Our Corpus: Candide, a Language Model of French Bounded at 1800*
-- *The Best of All Possible Corpora? What a Language Model of French Learns from Its Archive*
+| Model | Parameters | Bits per byte |
+|---|---|---|
+| xz (compressor) | | 2.70 |
+| GPT-fr small | 124M | 2.183 |
+| CroissantLLM Base | 1.3B | 1.507 |
+| **Candide** | 224M | **1.171** |
 
-| Model | Hugging Face | Parameters | Training |
-|---|---|---|---|
-| Generative | [Clemspace/CandideDecoder](https://huggingface.co/Clemspace/CandideDecoder) | 224.3M | 2.9B unique tokens, 47 h on one A40 |
-| Encoder | [Clemspace/CandideEncoder](https://huggingface.co/Clemspace/CandideEncoder) | 135.6M | 3.41B tokens, 19.5 h on one A40 |
+Part-of-speech tagging of Early Modern French (FreEM-LPM, original spelling, test passages
+found in our corpus excluded, 3 seeds): the encoder is level with D'AlemBERT on the
+eighteenth century (97.0 against 96.8), behind it on the sixteenth and seventeenth, where
+our corpus is thin, and ahead of CamemBERT overall (95.23 against 94.07).
 
-Archived at Zenodo: the DOI is given on the GitHub release page and in `CITATION.cff` once minted.
+Given 64 tokens of context, the generative model reproduces none of 600 training passages
+seen fewer than ten times. What it can recite is apparatus repeated across the corpus: the
+notice Google Books puts at the front of its scans, page numbers, subscription and privilege
+notices.
 
 ## Quick start
 
 ```bash
-git clone --branch v1.0.0-dh2027 https://github.com/Clemspace/Candide && cd Candide
+git clone --branch v1.0.1-dh2027 https://github.com/Clemspace/Candide && cd Candide
 pip install -r requirements.txt safetensors huggingface_hub
-huggingface-cli download Clemspace/CandideDecoder --local-dir release/decoder
+huggingface-cli download Clemspace/CandideDecoder --local-dir release/CandideDecoder
 ```
-```python
-from scripts.export_release import load_decoder
-model = load_decoder("release/decoder")      # weights, config and tokenizer.json in release/decoder
-```
-Bits per byte of your own texts under the released model and a modern one:
+
+Question the model in your browser: each word of a passage is shaded by how surprising the
+model found it, with the words it expected instead; readings can be compared side by side.
+
 ```bash
-PYTHONPATH=. python scripts/score_text.py --model candide --checkpoint release/decoder \
+PYTHONPATH=. python -m candide_probe --runs release/     # then open http://127.0.0.1:7860
+```
+
+Score your own texts, under the released model and a modern one:
+
+```bash
+PYTHONPATH=. python scripts/score_text.py --model candide --checkpoint release/CandideDecoder \
     --files my_texts/*.txt --out results/mine/candide
 PYTHONPATH=. python scripts/score_text.py --model hf:croissantllm/CroissantLLMBase \
     --files my_texts/*.txt --out results/mine/croissant
 ```
 
-## Question the model in your browser
+From Python:
 
-The probe shades each word of a passage by how surprising the model found it, lists the
-words it expected instead, compares readings, and shows its attention and logit lens:
-
-```bash
-PYTHONPATH=. python -m candide_probe --runs release/     # after the download above
+```python
+from scripts.export_release import load_decoder, load_encoder
+model = load_decoder("release/CandideDecoder")
 ```
-
-Then open http://127.0.0.1:7860. See [candide_probe/README.md](candide_probe/README.md).
 
 ## Train a period model on your own corpus, and share it
 
-The pipeline is meant for other collections, languages and periods. Teams who train a
-model with it are invited to contribute their configuration, a datasheet of their corpus
-and the standard measurements: see [configs/community/README.md](configs/community/README.md).
+The pipeline is meant for other collections, languages and periods: see
+[docs/train_your_own.md](docs/train_your_own.md) and the templates in `configs/template/`.
+Historical language models are now trained for several languages, each measured in its own
+way. Teams who train one with this pipeline are invited to share their configuration, a
+datasheet of their corpus and the same measurements, so that period models can be compared:
+[configs/community/README.md](configs/community/README.md).
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `scripts/` | the pipeline (inventory, extraction, deduplication, tokenizer, shards), evaluations and release tools |
+| `ramanujan/training/train_candide18c.py`, `train_encoder18c.py` | training of the generative model and the encoder |
+| `configs/full/` | the configurations of the released models; `configs/template/` to start your own |
+| `candide_probe/` | the browser probe |
+| `docs/decisions.md` | the dated decision log: every choice, prediction and result |
+| `docs/model_cards/` | the Hugging Face model cards |
+| `results/` | result files behind every number in the papers |
+| `tests/` | tests of the pipeline, evaluations, probe and release tools |
+
+Other directories (`ramanujan/flow`, `ramanujan/foundation`, `demo-llama`, the CLI) belong
+to the research framework this project grew out of, documented in
+[docs/framework.md](docs/framework.md); they are not needed for the models above.
+
+## Papers
+
+Submitted to DH2027 (Galway), by Clément Castellon, Martial de Jurquet and Glenn Roe:
+
+- *Cultivating Our Corpus: Candide, a Language Model of French Bounded at 1800*
+- *The Best of All Possible Corpora? What a Language Model of French Learns from Its Archive*
+
+`v1.0.0-dh2027` is the code freeze cited in the papers; `v1.0.1-dh2027` adds the probe on
+the released weights.
 
 ## Licence and citation
 
-Code and model weights: MIT (see `LICENSE`). Please cite the release
-(`CITATION.cff`) and the papers.
-
-The framework documentation that preceded this release (architectures, sparse layers) is
-in [docs/framework.md](docs/framework.md).
+Code and model weights: MIT. Please cite the release (`CITATION.cff`, "Cite this
+repository" on GitHub) and the papers.
