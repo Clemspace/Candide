@@ -152,20 +152,45 @@ def run_probeset(engine, ckpts: list[str], rows: list[dict], clean: bool = True)
             "n_pairs": len(pairs), "n_choices": len(choices)}
 
 
+# Limits of a public deployment (--public): one CPU serves everyone, nothing is written on the server.
+PUBLIC_LIMITS = {"max_new_tokens": 200, "text_chars": 20_000, "probeset_rows": 200, "choices": 20,
+                 "body_bytes": 1 * 1024 * 1024}
+
+
 class App:
-    def __init__(self, engine, results_dir: Path, demo: bool = False):
-        self.engine, self.results_dir, self.demo = engine, Path(results_dir), demo
+    def __init__(self, engine, results_dir: Path, demo: bool = False, public: bool = False):
+        self.engine, self.results_dir, self.demo, self.public = engine, Path(results_dir), demo, public
         self.records = Records()
         self.commit, self.dirty = git_commit(REPO), dirty(REPO)
+
+    def _check_public(self, kind: str, req: dict):
+        L = PUBLIC_LIMITS
+        for key in ("text", "prompt", "jsonl"):
+            if len(str(req.get(key, ""))) > (L["text_chars"] if key != "jsonl" else L["body_bytes"]):
+                raise ProbeError(f"the public demo takes at most {L['text_chars']:,} characters: "
+                                 "run the probe locally for longer texts")
+        if kind == "generate":
+            req["max_new_tokens"] = min(int(req.get("max_new_tokens", 120)), L["max_new_tokens"])
+        if kind == "candidates" and len(req.get("choices", [])) > L["choices"]:
+            raise ProbeError(f"the public demo ranks at most {L['choices']} candidates")
+        if kind == "probeset" and str(req.get("jsonl", "")).count("\n") >= L["probeset_rows"]:
+            raise ProbeError(f"the public demo scores at most {L['probeset_rows']} probe rows")
 
     # -- API ------------------------------------------------------------------
 
     def info(self) -> dict:
-        return {**self.engine.info(), "demo": self.demo, "commit": self.commit, "dirty": self.dirty,
-                "results_dir": str(self.results_dir)}
+        info = {**self.engine.info(), "demo": self.demo, "public": self.public, "commit": self.commit,
+                "dirty": self.dirty}
+        if self.public:
+            info["limits"] = PUBLIC_LIMITS
+        else:
+            info["results_dir"] = str(self.results_dir)
+        return info
 
     def compute(self, kind: str, req: dict) -> dict:
         e = self.engine
+        if self.public:
+            self._check_public(kind, req)
         clean, bos = bool(req.get("clean", True)), bool(req.get("bos", True))
         if kind == "score":
             out = e.score(_ckpt_ids(req), str(req.get("text", "")), clean=clean, bos=bos,
@@ -202,7 +227,8 @@ class App:
         name = re.sub(r"[^A-Za-z0-9_.-]+", "-", str(req.get("name") or rec["kind"])).strip("-") or rec["kind"]
         today = dt.date.today().isoformat()
         out_dir = self.results_dir / today
-        out_dir.mkdir(parents=True, exist_ok=True)
+        if not self.public:
+            out_dir.mkdir(parents=True, exist_ok=True)
         stamp = dt.datetime.now().strftime("%H%M%S")
         path = out_dir / f"probe_{rec['kind']}_{name}_{stamp}.json"
         ckpts = rec["request"].get("ckpts") or [rec["request"].get("ckpt")]
@@ -222,6 +248,8 @@ class App:
             "info": self.engine.info(), "checkpoints": metas,
             "request": rec["request"], "response": {k: v for k, v in rec["response"].items() if k != "record_id"},
         }
+        if self.public:                     # nothing is written on a public server: the browser downloads it
+            return {"document": _finite(doc), "filename": path.name}
         path.write_text(json.dumps(_finite(doc), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         try:
             shown = str(path.relative_to(REPO))
@@ -267,8 +295,10 @@ def make_handler(app: App):
                 self._json({"error": str(msg)}, HTTPStatus.BAD_REQUEST)
             else:
                 traceback.print_exc()
-                self._json({"error": f"{type(e).__name__}: {e}", "trace": traceback.format_exc(limit=6)},
-                           HTTPStatus.INTERNAL_SERVER_ERROR)
+                body = {"error": f"{type(e).__name__}: {e}"}
+                if not app.public:
+                    body["trace"] = traceback.format_exc(limit=6)
+                self._json(body, HTTPStatus.INTERNAL_SERVER_ERROR)
 
         def do_GET(self):
             url = urlparse(self.path)
@@ -290,7 +320,7 @@ def make_handler(app: App):
             url = urlparse(self.path)
             try:
                 n = int(self.headers.get("Content-Length") or 0)
-                if n > MAX_BODY:
+                if n > (PUBLIC_LIMITS["body_bytes"] if app.public else MAX_BODY):
                     raise ProbeError("request too large")
                 req = json.loads(self.rfile.read(n) or b"{}")
                 if url.path == "/api/save":

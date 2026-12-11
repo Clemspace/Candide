@@ -683,3 +683,14 @@ probes (s1, s2), clean rescoring, throughput bench, LR check. Still missing:
   from the directory. Released encoder directories are skipped (`release.json` kind).
   Test: `tests/probe/test_probe_release_dir.py`.
 - v1.0.0-dh2027 stays as the tag the papers cite; both are released on GitHub and archived.
+
+### 9.4 v1.0.2-dh2027: a public demo of the probe (2026-12-11)
+- So that the probe can be tried without installing anything, it runs as a Hugging Face Space
+  (`Clemspace/CandideProbe`, Docker, free CPU), built from this tag with the released weights.
+- `--public` mode: generation capped at 200 tokens, texts at 20,000 characters, probe sets at 200
+  rows, candidates at 20, request bodies at 1 MB; "Save result" downloads the JSON in the browser
+  instead of writing on the server; errors carry no traceback; the page says it is a shared CPU
+  demo. Test: `tests/probe/test_server.py::test_public_mode_limits_and_download`.
+- Limits of the free CPU: generation is slow (no key-value cache, full forward per token); the
+  attention and lens views are capped at 160 and 256 tokens already. A GPU Space or a cache in
+  the decoding loop are the options if it is used.

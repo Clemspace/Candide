@@ -378,6 +378,7 @@ async function loadInfo() {
   S.info = await api("/api/info");
   const st = $("status"); st.innerHTML = "";
   if (S.info.demo) st.append(el("span", { class: "badge", text: "DEMO · random numbers" }));
+  if (S.info.public) st.append(el("span", { class: "badge", text: "PUBLIC DEMO · CPU, shared; results download to your computer" }));
   st.append(el("span", {}, "device ", el("b", { text: S.info.device })),
     el("span", {}, "tokenizer ", el("b", { text: S.info.tokenizer.path.split("/").slice(-2).join("/") }), ` (${S.info.tokenizer.vocab_size})`),
     el("span", {}, "code ", el("b", { text: S.info.commit || "?" }), S.info.dirty ? " +changes" : ""));
@@ -449,7 +450,13 @@ function selected(multi) {
 async function save(kind, btn, out, nameEl) {
   const rid = S.records[kind]; if (!rid) return;
   btn.disabled = true;
-  try { const r = await api("/api/save", { record_id: rid, name: nameEl ? nameEl.value : undefined }); out.textContent = "saved: " + r.path; }
+  try {
+    const r = await api("/api/save", { record_id: rid, name: nameEl ? nameEl.value : undefined });
+    if (r.document) {          // public server: the result is downloaded, not written on the server
+      const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(r.document, null, 1)], { type: "application/json" })), download: r.filename });
+      document.body.append(a); a.click(); a.remove(); out.textContent = "downloaded: " + r.filename;
+    } else out.textContent = "saved: " + r.path;
+  }
   catch (e) { out.textContent = e.message; } finally { btn.disabled = false; }
 }
 

@@ -9,7 +9,7 @@ Candide is a pair of language models of French trained only on print dated in or
 1800, from the collections of the ERC ModERN project (Sorbonne Université, École Normale
 Supérieure, University of Oxford), and the open pipeline that produced them.
 
-A model trained this way does not know how the Revolution ended. It is an instrument for
+A model trained this way has read nothing printed after 1800. It is an instrument for
 reading the period: it measures how expected a passage, a reading or a spelling is under
 French print before 1800, and it carries the traces of the archive it was trained on, which
 the companion paper reads back as evidence about that archive.
@@ -46,10 +46,16 @@ seen fewer than ten times. What it can recite is apparatus repeated across the c
 notice Google Books puts at the front of its scans, page numbers, subscription and privilege
 notices.
 
+## Try it online
+
+The probe runs as a public demo, with nothing to install:
+**https://huggingface.co/spaces/Clemspace/CandideProbe** (shared CPU: generation is slow;
+for long texts or your own checkpoints, run it locally as below).
+
 ## Quick start
 
 ```bash
-git clone --branch v1.0.1-dh2027 https://github.com/Clemspace/Candide && cd Candide
+git clone --branch v1.0.2-dh2027 https://github.com/Clemspace/Candide && cd Candide
 pip install -r requirements.txt safetensors huggingface_hub
 huggingface-cli download Clemspace/CandideDecoder --local-dir release/CandideDecoder
 ```
@@ -111,7 +117,7 @@ Submitted to DH2027 (Galway), by Clément Castellon, Martial de Jurquet and Glen
 - *The Best of All Possible Corpora? What a Language Model of French Learns from Its Archive*
 
 `v1.0.0-dh2027` is the code freeze cited in the papers; `v1.0.1-dh2027` adds the probe on
-the released weights.
+the released weights, `v1.0.2-dh2027` its public demo.
 
 ## Licence and citation
 

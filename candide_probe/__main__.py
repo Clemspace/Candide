@@ -23,6 +23,9 @@ def main(argv=None) -> int:
     ap.add_argument("--results-dir", default=str(REPO / "results"), help="where saved results go (<date>/probe_*.json)")
     ap.add_argument("--demo", action="store_true", help="random numbers, no model: to work on the interface")
     ap.add_argument("--selftest", metavar="CKPT", help="check the engine on one checkpoint and exit")
+    ap.add_argument("--public", action="store_true",
+                    help="public deployment (e.g. a Hugging Face Space): limits on text length and generation, "
+                         "results downloaded by the browser instead of written on the server, no tracebacks")
     args = ap.parse_args(argv)
 
     if args.tokenizer is None:
@@ -60,11 +63,11 @@ def main(argv=None) -> int:
         if not refs:
             print("  none found: pass --runs <dir containing <run>/checkpoints/*.pt>", file=sys.stderr)
 
-    app = App(engine, Path(args.results_dir), demo=args.demo)
+    app = App(engine, Path(args.results_dir), demo=args.demo, public=args.public)
     httpd = serve(app, args.host, args.port)
     print(f"Candide probe on http://{args.host}:{args.port}  (code {app.commit or '?'}"
           f"{', uncommitted changes' if app.dirty else ''})")
-    if args.host in ("127.0.0.1", "localhost"):
+    if args.host in ("127.0.0.1", "localhost") and not args.public:
         print(f"from your laptop: ssh -N -L {args.port}:127.0.0.1:{args.port} obtic-gpu1, then open "
               f"http://127.0.0.1:{args.port}")
     try:

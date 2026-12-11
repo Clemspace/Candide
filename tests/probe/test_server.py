@@ -154,3 +154,17 @@ def test_http_errors_are_json(server):
     assert st == 400
     st, res = _call(base + "/api/nothing", {})
     assert st == 400
+
+
+def test_public_mode_limits_and_download(tmp_path):
+    app = App(DemoEngine(), tmp_path / "results", demo=True, public=True)
+    info = app.info()
+    assert info["public"] is True and "results_dir" not in info and info["limits"]["max_new_tokens"] == 200
+    ckpt = app.engine.list_checkpoints()[0]["id"]
+    out = app.compute("generate", {"ckpt": ckpt, "prompt": "Il étoit", "max_new_tokens": 5000})
+    assert app.records.get(out["record_id"])["request"]["max_new_tokens"] == 200
+    with pytest.raises(ProbeError, match="at most"):
+        app.compute("score", {"ckpts": [ckpt], "text": "x" * 20_001})
+    saved = app.save({"record_id": out["record_id"], "name": "t"})
+    assert saved["filename"].endswith(".json") and saved["document"]["kind"] == "generate"
+    assert not (tmp_path / "results").exists()          # nothing written on the server
