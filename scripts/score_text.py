@@ -120,11 +120,17 @@ def windows(n: int, max_len: int, stride: int) -> Iterator[tuple[int, int, int]]
 # and logits(ids[B, T], attention_mask[B, T]) -> float tensor [B, T, vocabulary].
 
 class CandideBackend:
-    """A checkpoint written by ramanujan/training/train_candide18c.py, with its tokenizer."""
+    """A checkpoint written by ramanujan/training/train_candide18c.py, with its tokenizer,
+    or a released directory (scripts/export_release.py; tokenizer.json inside if --tokenizer
+    is not given)."""
 
     def __init__(self, checkpoint: str, tokenizer: str, device: str):
         from tokenizers import Tokenizer
-        self.model = _sibling("memorization_probe").load_run(checkpoint, device)
+        if Path(checkpoint).is_dir():
+            self.model = _sibling("export_release").load_decoder(checkpoint, device)
+            tokenizer = tokenizer or str(Path(checkpoint) / "tokenizer.json")
+        else:
+            self.model = _sibling("memorization_probe").load_run(checkpoint, device)
         self.tok = Tokenizer.from_file(tokenizer)
         vocab_model = int(self.model.config.vocab_size)
         if self.tok.get_vocab_size() != vocab_model:
@@ -221,8 +227,9 @@ def load_backend(spec: str, checkpoint: str | None, tokenizer: str | None, devic
     if spec.startswith("compress:"):
         return CompressorBackend(spec[len("compress:"):])
     if spec == "candide":
-        if not (checkpoint and tokenizer):
-            raise SystemExit("--model candide needs --checkpoint and --tokenizer")
+        if not checkpoint or not (tokenizer or Path(checkpoint).is_dir()):
+            raise SystemExit("--model candide needs --checkpoint (a training checkpoint with --tokenizer, "
+                             "or a released directory)")
         return CandideBackend(checkpoint, tokenizer, device)
     if spec.startswith("hf:"):
         return HFBackend(spec[3:], device)
@@ -380,7 +387,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default=None,
                     help="'candide', 'hf:<hub name or local directory>', or 'compress:xz|bz2|gzip' as a reference point")
-    ap.add_argument("--checkpoint", help="Candide checkpoint (.pt)")
+    ap.add_argument("--checkpoint", help="Candide training checkpoint (.pt), or a released directory (export_release.py)")
     ap.add_argument("--tokenizer", help="Candide tokenizer.json")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--jsonl")

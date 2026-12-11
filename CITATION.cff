@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software or the models, please cite it as below."
+title: "Candide: language models of French bounded at 1800, and the pipeline to train them"
+version: "1.0.0-dh2027"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/Clemspace/Candide"
+authors:
+  - family-names: Castellon
+    given-names: Clément
+    affiliation: "Sorbonne Université"
+  - family-names: de Jurquet
+    given-names: Martial
+    affiliation: "École Normale Supérieure"
+  - family-names: Roe
+    given-names: Glenn
+    affiliation: "University of Oxford; École Normale Supérieure"
+keywords: [digital humanities, historical language models, Early Modern French, ModERN]
+references:
+  - type: generic
+    title: "Cultivating Our Corpus: Candide, a Language Model of French Bounded at 1800"
+    authors:
+      - {family-names: Castellon, given-names: Clément}
+      - {family-names: de Jurquet, given-names: Martial}
+      - {family-names: Roe, given-names: Glenn}
+    notes: "Submitted to DH2027, Galway"
+    year: 2026
+  - type: generic
+    title: "The Best of All Possible Corpora? What a Language Model of French Learns from Its Archive"
+    authors:
+      - {family-names: Castellon, given-names: Clément}
+      - {family-names: de Jurquet, given-names: Martial}
+      - {family-names: Roe, given-names: Glenn}
+    notes: "Submitted to DH2027, Galway"
+    year: 2026
+  - type: generic
+    title: "CandideDecoder (model weights)"
+    url: "https://huggingface.co/Clemspace/CandideDecoder"
+  - type: generic
+    title: "CandideEncoder (model weights)"
+    url: "https://huggingface.co/Clemspace/CandideEncoder"

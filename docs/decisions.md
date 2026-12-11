@@ -590,8 +590,12 @@ or behind; was something missed or broken? Checks, each with a prediction writte
   Prediction for claim D (Claude,
   2026-11-26 12:30): a model that has learned OCR noise prefers the curated version of a passage
   less often than its loss on clean text would suggest; above 80% of pairs still, but not above 95%.
-- Google notice count (Clément, obtic1, 2026-11-26 14:30): the English notice is in 595 files of
-  `extracted_v1f`. **[pending]** French version, sub-corpora, and how many of these files were kept.
+- Google notice (Clément, obtic1, 2026-11-26 14:41; `results/2026-11-26/google_notice_counts.json`):
+  the English notice opens 595 extracted files (455 `modern_merged`, 84 press, 56 archive), the
+  French one 6. Joined with the manifest: 489 files carrying it were trained on and 3 sit in the
+  validation set; 59 were removed as near-duplicates; 49 were never selected (mostly archive). The
+  merged external sources hold the Google Books scans. The 3 validation files put some English
+  boilerplate in the bits-per-byte set; negligible against 515 files, noted.
 
 ### 8.5 Claim D: curated against OCR — design (2026-11-26 14:50)
 - Pairs from the dedup manifest (`scripts/ocr_pairs.py`): a `near_dup` file and its `duplicate_of`,
@@ -610,6 +614,18 @@ or behind; was something missed or broken? Checks, each with a prediction writte
 - The prediction of 8.3 applies to the `val` set. Added before the run (Claude, 14:50): `train` above
   `val`. If the dry run finds fewer than about 30 `val` file pairs, widening the curated tiers
   (dictionaries, letters) is a decision for Clément, not a default.
+- Dry run, 14:41: no file pairs at all. Likely cause: dedup windows are exact 200-byte hashes, which
+  recognition errors break, so a curated text and its OCR seldom reach 80% containment. If the link
+  table printed by the v2 dry run confirms it (near_dup links almost only within one sub-corpus),
+  this is also a data-paper finding: deduplication finds copies of one digitisation, not the same
+  text across digitisations, so the near-duplicate shares are lower bounds.
+- v2 (15:00): candidate pairs from the TEI inventory (same BnF ark, or same author and title word
+  Jaccard >= 0.5), confirmed by the anchor alignment; exposure read per side from the manifest and
+  pairs written per exposure set (`<curated>-<ocr>`: train, val, unseen). `val-unseen` is the clean
+  test; `train-unseen` adds having read the curated side; `train-train` (both read) is the symmetric
+  control. Added before the run (Claude, 15:00): `train-train` within 5 points of `val-unseen`.
+- Cut-off: if no exposure set reaches about 100 passages by Fri 27 Nov 12:00, claim D is declared
+  as next work in the models paper, like B and C.
 - The pair files hold closed text: written under `/data/pretrain_candide/claimD/`, never committed.
   Committed: `pairs.stats.json` and the score summaries (ids are file stems, no text).
 
@@ -629,3 +645,32 @@ probes (s1, s2), clean rescoring, throughput bench, LR check. Still missing:
 - GPU server: W&B exports of stage 1b and stage 2 (CSV); `size_model.py` output and
   parameter counts (pilot 118.6M, full run 148.6M, 224M).
 - `configs/full/gptplus_v2g.yaml` as used for the LR check (modified, uncommitted on 2026-11-10 21:00).
+## 9. Release v1.0.0-dh2027 (2026-11-30)
+
+### 9.1 What was run and what is declared
+- Neither cut-off demonstration ran by Sat 28 Nov 12:00 (8.5): the claim D dry run was not done,
+  and the anecdote reference set (Alrahabi, about 1,240 anecdotes) was not obtained. Both are
+  declared in the models paper with their design; the claim D prediction (8.3, 8.5) stands for
+  the future run. The paper no longer says the model "serves a task the project has".
+
+### 9.2 Code freeze
+- Branch `dh2027`, tag `v1.0.0-dh2027`, archived at Zenodo; mirrored to the ERC GitLab. The papers
+  were submitted on 30 Nov citing this tag; the tag was created on 11 Dec from `probe-tool` as
+  pushed at submission (a7f39dd) plus the 26 Nov results and this release kit. Work done on the
+  server after submission (trainer, logging, TTS configs, DINAS) is not in the tag.
+- Weights: MIT, like the code. Hugging Face: `Clemspace/CandideDecoder` (48k branch) and
+  `Clemspace/CandideEncoder`, uploaded from `scripts/export_release.py` output. No Hugging Face
+  DOI yet: minting one forbids renaming, transfer to an organisation and making the repo private.
+- New for the release: README for DH readers (the framework README moves to
+  `docs/framework.md`), `docs/train_your_own.md`, `configs/template/`, `configs/community/`
+  (shared configs, datasheet, measurements), `CITATION.cff`, model cards in `docs/model_cards/`.
+- `scripts/make_exclude_list.py` rebuilds the exclusion list of 1.2, whose command was never in
+  the repo. **[verify]** on obtic1 that it gives 19,614 files from `inventory.csv`; if not, the
+  rule of 1.2 is incomplete and the difference is recorded here.
+- `scripts/export_release.py`: weights to safetensors with config.json, tokenizer and provenance
+  (`release.json`: source sha256, step, commit). The export stops unless reloaded logits equal the
+  training checkpoint's exactly (float32, CPU). No pickle in the released files.
+- `scripts/check_release.sh`: fails if passage dumps or pair files are tracked; lists large files.
+- Known debt, after the deadline: package name `ramanujan`, unused modules (flow, foundation,
+  reasoning, demo-llama), `/data/...` defaults in 27 files, sub-corpora set in `prepare_shards.py`
+  instead of a config, no CI, no public sample corpus, no transformers integration.

@@ -1,0 +1,33 @@
+{
+ "source": "grep -rlF over /data/pretrain_candide/extracted_v1f on obtic1, joined with dedup_v2g/dedup_manifest.csv (Clément, 2026-11-26 14:41); counts transcribed from the terminal output",
+ "notice_en": "preserved for generations on library shelves",
+ "notice_fr": "conservé depuis des générations dans les rayonnages",
+ "files": {
+  "en": 595,
+  "fr": 6
+ },
+ "files_en_by_subcorpus": {
+  "modern_archive": 56,
+  "modern_merged": 455,
+  "modern_press": 84
+ },
+ "manifest": {
+  "en": {
+   "modern_archive keep train": 10,
+   "modern_merged excluded": 1,
+   "modern_merged keep train": 435,
+   "modern_merged keep val": 3,
+   "modern_merged near_dup": 16,
+   "modern_press keep train": 41,
+   "modern_press near_dup": 43
+  },
+  "fr": {
+   "modern_archive keep train": 1,
+   "modern_merged keep train": 2
+  }
+ },
+ "matched_in_manifest": 552,
+ "not_in_manifest": 49,
+ "kept_train": 489,
+ "kept_val": 3
+}

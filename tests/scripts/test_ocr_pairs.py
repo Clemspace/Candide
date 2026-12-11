@@ -51,3 +51,45 @@ def test_file_pairs_sets(tmp_path):
     got = sorted((c["path"], o["path"], s) for c, o, s in
                  op.file_pairs(m, {"modern_canon"}, {"modern_press"}, r"bpt6k"))
     assert got == [("/c/tr.txt", "/p/x.txt", "train"), ("/c/val.txt", "/m/bpt6k1.txt", "val")]
+
+
+def _write_csv(path, head, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(head)
+        w.writerows(rows)
+
+
+def test_inventory_mode_end_to_end(tmp_path):
+    import json
+    import subprocess
+    import sys
+    cur, ocr = texts(seed=3)
+    ext = tmp_path / "extracted"
+    (ext / "modern_canon").mkdir(parents=True)
+    (ext / "modern_archive").mkdir(parents=True)
+    (ext / "modern_canon" / "voltaire_candide.txt").write_text(cur, encoding="utf-8")
+    (ext / "modern_archive" / "bpt6k99.txt").write_text(ocr, encoding="utf-8")       # never selected
+    (ext / "modern_archive" / "other.txt").write_text(texts(seed=4)[1], encoding="utf-8")
+    inv = tmp_path / "inventory.csv"
+    _write_csv(inv, ["corpus", "source", "path", "date", "year", "genre", "author", "title", "ark"], [
+        ["modern_canon", "", "/tei/canon/voltaire_candide.xml", "1759", "1759", "", "Voltaire (1694-1778)",
+         "Candide, ou l'Optimisme", ""],
+        ["modern_archive", "", "/tei/archive/bpt6k99.xml", "1759", "1759", "", "VOLTAIRE",
+         "Candide ou l'optimisme, traduit de l'allemand", ""],
+        ["modern_archive", "", "/tei/archive/other.xml", "1760", "1760", "", "Voltaire", "Zadig", ""],
+    ])
+    man = tmp_path / "m.csv"
+    _write_csv(man, ["priority", "subcorpus", "path", "n_chars", "n_windows", "intra_dup", "containment",
+                     "duplicate_of", "shared", "decision", "split"], [
+        ["0", "modern_canon", str(ext / "modern_canon" / "voltaire_candide.txt"), "1", "1", "0", "0", "",
+         "0", "keep", "val"]])
+    out = tmp_path / "o" / "pairs"
+    subprocess.run([sys.executable, str(SCRIPTS / "ocr_pairs.py"), "--manifest", str(man),
+                    "--inventory", str(inv), "--extracted-dir", str(ext), "--out", str(out)],
+                   check=True, capture_output=True)
+    stats = json.loads((tmp_path / "o" / "pairs.stats.json").read_text())
+    assert stats["candidates"] == 1                     # Zadig is not a title match
+    assert stats["passages"] == {"val-unseen": 5}
+    rows = [json.loads(l) for l in (tmp_path / "o" / "pairs.val-unseen.jsonl").read_text().splitlines()]
+    assert all(r["a"] in cur and r["b"] in ocr for r in rows)

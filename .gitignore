@@ -392,3 +392,6 @@ install_cuda.sh
 
 # closed-corpus text extracted by evaluation scripts: never commit
 *.passages.jsonl
+
+# exported release directories (uploaded to Hugging Face, not committed)
+release/
